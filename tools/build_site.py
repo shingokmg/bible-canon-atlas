@@ -45,7 +45,7 @@ for _gid, _gname, _a, _b in GROUPS:
     for _w in data["works"][_a:_b]:
         WORK_GROUP[_w["id"]] = _gid
 head = "<thead><tr><th class='work' scope='col'>書物</th>" + "".join(
-  f'<th scope="col" data-col="{i}">{SHORT_TRAD.get(t["id"], t["names"]["ja"])}</th>'
+  f'<th scope="col" data-col="{i}" data-trad="{t["id"]}" tabindex="0" role="button" title="クリックで内訳を表示" aria-label="{t["names"]["ja"]}の内訳を表示">{SHORT_TRAD.get(t["id"], t["names"]["ja"])}</th>'
   for i, t in enumerate(data["traditions"])) + "</tr></thead>"
 rows = []
 for _gid, _gname, _a, _b in GROUPS:
@@ -147,6 +147,7 @@ button.chip[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:
   max-height:75vh}
 table{border-collapse:separate;border-spacing:0;font-size:.85rem;min-width:980px;width:100%}
 th,td{padding:.32rem .45rem;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+thead th[data-trad]{cursor:pointer}
 thead th{position:sticky;top:0;background:#f3efe6;z-index:2;font-size:.8rem}
 th.work{position:sticky;left:0;background:var(--surface);text-align:left;z-index:1;
   font-weight:600;min-width:9.5rem;max-width:11rem;white-space:normal;line-height:1.35}
@@ -230,7 +231,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
     <span id="shown" style="color:var(--muted);font-size:.88rem">__SHOWN__</span>
   </div>
   <div class="legend" id="legend">__LEGEND__</div>
-  <p style="color:var(--muted);margin:.2rem 0 .5rem;font-size:.9rem">セルをクリックすると詳細（区分・並び順・数え方・出典）が画面下部に表示されます。凡例を押すとその位置づけを含む書だけに絞り込めます。</p>
+  <p style="color:var(--muted);margin:.2rem 0 .5rem;font-size:.9rem">セルをクリックすると詳細が、列名（伝統名）をクリックするとその伝統の内訳が画面下部に表示されます。凡例を押すとその位置づけを含む書だけに絞り込めます。</p>
   <div class="tablewrap"><table id="matrix" aria-label="正典マトリクス">__TABLE__</table></div>
   <section id="detail" role="dialog" aria-label="詳細" aria-live="polite">
     <div class="sheet-inner">
@@ -338,7 +339,7 @@ function render(){
   });
   document.getElementById("shown").textContent = works.length+" / "+DATA.works.length+" 書を表示";
   let h = "<thead><tr><th class='work' scope='col'>書物</th>"+
-    DATA.traditions.map((t,i)=>`<th scope="col" data-col="${i}">${SHORT_TRAD[t.id]||t.names.ja}</th>`).join("")+"</tr></thead><tbody>";
+    DATA.traditions.map((t,i)=>`<th scope="col" data-col="${i}" data-trad="${t.id}" tabindex="0" role="button" title="クリックで内訳を表示" aria-label="${t.names.ja}の内訳を表示">${SHORT_TRAD[t.id]||t.names.ja}</th>`).join("")+"</tr></thead><tbody>";
   let lastGroup = null;
   for(const w of works){
     const g = WORK_GROUP[w.id];
@@ -384,11 +385,15 @@ table.addEventListener("focusin",ev=>{
   const td = ev.target.closest("td.cell"); if(td) setCrossHighlight(td);
 });
 table.addEventListener("click",ev=>{
+  const th = ev.target.closest("thead th[data-trad]");
+  if(th){ toggleTradition(th.dataset.trad); return; }
   const td = ev.target.closest("td.cell");
   if(td) showDetail(td.dataset.t, td.dataset.w);
 });
 table.addEventListener("keydown",ev=>{
   if(ev.key!=="Enter" && ev.key!==" ") return;
+  const th = ev.target.closest("thead th[data-trad]");
+  if(th){ ev.preventDefault(); toggleTradition(th.dataset.trad); return; }
   const td = ev.target.closest("td.cell");
   if(td){ ev.preventDefault(); showDetail(td.dataset.t, td.dataset.w); }
 });
@@ -463,22 +468,23 @@ function showTradition(tid){
     <p class="muted">数え方：${t.counting_note||""}</p>
     <p class="muted">出典：${(t.sources||[]).join("／")}</p>`);
 }
-document.querySelectorAll(".card[data-trad]").forEach(card=>{
-  card.addEventListener("click",()=>{
-    const tid = card.dataset.trad;
-    if(selectedTrad===tid){
-      selectedTrad = null;
-      card.classList.remove("active");
-      applyColumnSelection();
-      closeSheet();
-      return;
-    }
-    selectedTrad = tid;
+function toggleTradition(tid){
+  if(selectedTrad===tid){
+    selectedTrad = null;
     document.querySelectorAll(".card.active").forEach(c=>c.classList.remove("active"));
-    card.classList.add("active");
     applyColumnSelection();
-    showTradition(tid);
-  });
+    closeSheet();
+    return;
+  }
+  selectedTrad = tid;
+  document.querySelectorAll(".card.active").forEach(c=>c.classList.remove("active"));
+  const card = document.querySelector(`.card[data-trad="${tid}"]`);
+  if(card) card.classList.add("active");
+  applyColumnSelection();
+  showTradition(tid);
+}
+document.querySelectorAll(".card[data-trad]").forEach(card=>{
+  card.addEventListener("click",()=>toggleTradition(card.dataset.trad));
 });
 function syncURL(){
   const params = new URLSearchParams();
