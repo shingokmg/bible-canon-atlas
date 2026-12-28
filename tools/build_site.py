@@ -141,7 +141,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
   <h2 style="font-size:1.15rem;margin:1.4rem 0 0">このサイトの使い方</h2>
   <ol style="margin:.5rem 0 0;padding-left:1.4rem;color:#3c362e">
     <li><strong>マトリクスのセルをクリック</strong>すると、その書物がその伝統でどう位置づけられているか（区分・並び順・数え方・出典）が表の下に表示されます。</li>
-    <li><strong>書名で検索</strong>したり、「伝統で扱いが分かれる書だけ」にチェックを入れると、エノク書やマカバイ記のように伝統で扱いが割れる書だけを絞り込めます。</li>
+    <li><strong>書名で検索</strong>すると、エノク書やマカバイ記のような書物をすぐに見つけられます。</li>
     <li>表示中の状態は<strong>URLにそのまま反映</strong>されます。リンクをコピーして共有すれば、相手も同じ書物・同じ絞り込みを開けます。</li>
     <li>データそのものはフッターのリンクから <strong>CSV / JSON / YAML</strong> で自由に使えます（CC0）。</li>
   </ol>
@@ -150,7 +150,6 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
   <h2 style="font-size:1.15rem;margin:1.2rem 0 0">書物×伝統の正典マトリクス</h2>
   <div class="controls">
     <input type="search" id="q" placeholder="書名で絞り込み（例：エノク、Tobit）" aria-label="書名で絞り込み">
-    <label><input type="checkbox" id="diffOnly"> 伝統で扱いが分かれる書だけ</label>
     <span id="shown" style="color:var(--muted);font-size:.88rem">__SHOWN__</span>
   </div>
   <div class="legend" id="legend">__LEGEND__</div>
@@ -202,15 +201,8 @@ for(const e of DATA.entries) byKey[e.tradition_id+"|"+e.work_id]=e;
 const table = document.getElementById("matrix");
 function render(){
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const diffOnly = document.getElementById("diffOnly").checked;
   let works = DATA.works.filter(w=>{
     if(q && !(w.names.ja.includes(q) || w.names.en.toLowerCase().includes(q) || w.id.toLowerCase().includes(q))) return false;
-    if(diffOnly){
-      const sts = new Set(DATA.traditions.map(t=>{
-        const e=byKey[t.id+"|"+w.id]; return e?e.status:"none";
-      }));
-      if(sts.size<2) return false;
-    }
     return true;
   });
   document.getElementById("shown").textContent = works.length+" / "+DATA.works.length+" 書を表示";
@@ -259,20 +251,17 @@ function syncURL(){
   const params = new URLSearchParams();
   const q = document.getElementById("q").value.trim();
   if(q) params.set("q", q);
-  if(document.getElementById("diffOnly").checked) params.set("diff","1");
   const qs = params.toString();
   history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
 }
 const _render = render;
 render = function(){ _render(); syncURL(); };
 document.getElementById("q").addEventListener("input",render);
-document.getElementById("diffOnly").addEventListener("change",render);
-// URLから状態を復元（?q= / ?diff=1 / #書物ID / #書物ID/伝統ID）
+// URLから状態を復元（?q= / #書物ID / #書物ID/伝統ID）
 (function(){
   const params = new URLSearchParams(location.search);
   if(params.get("q")) document.getElementById("q").value = params.get("q");
-  if(params.get("diff")==="1") document.getElementById("diffOnly").checked = true;
-  if(params.get("q") || params.get("diff")==="1") render();
+  if(params.get("q")) render();
   const hash = decodeURIComponent(location.hash.slice(1));
   if(hash){
     const [wid, tid] = hash.split("/");
