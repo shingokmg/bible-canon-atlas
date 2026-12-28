@@ -69,7 +69,7 @@ canon-atlas/
   dist/
     matrix.csv
     canon.json
-  site/               # GitHub Pages用静的サイト（後段）
+  docs/index.html      # GitHub Pages用静的サイト（単一ファイル）
 ```
 
 正本はYAML（人間がレビューしやすい）、配布物はCSV/JSONを生成する。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dist/canon.json から単一ファイルの静的サイト site/index.html を生成する。"""
+"""dist/canon.json から単一ファイルの静的サイト docs/index.html を生成する。"""
 import json
 from pathlib import Path
 
@@ -174,7 +174,7 @@ render();
 </html>
 """
 
-out = ROOT / "site" / "index.html"
+out = ROOT / "docs" / "index.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(html.replace("__PAYLOAD__", payload), encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size} bytes)")
