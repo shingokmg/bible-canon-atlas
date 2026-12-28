@@ -20,6 +20,13 @@
   {"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/matrix.csv"},
   {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/canon.json"}]}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"タナハ（24書）とプロテスタント旧約（39書）は中身が違うのですか？",
+  "acceptedAnswer":{"@type":"Answer","text":"収録されている書物の内容は同じで、数え方と並び順が異なります。タナハではサムエル記・列王記・歴代誌の上下やエズラ記とネヘミヤ記をそれぞれ1書、十二小預言書をまとめて1書と数えるため合計24書になります。"}},
+ {"@type":"Question","name":"新約聖書はどのキリスト教伝統でも27書で同じではないのですか？",
+  "acceptedAnswer":{"@type":"Answer","text":"多くの伝統で27書が共通していますが、伝統的なシリア語ペシッタは22書、エチオピア正教会（広義）は教会規程書8書を加えた35書を新約として数えます。"}}]}
+</script>
 <meta property="og:title" content="正典アトラス | Bible Canon Atlas">
 <meta property="og:description" content="伝統ごとに異なる「聖書」の範囲・並び・位置づけを比較するデータと可視化。9伝統×100書、データはCC0。">
 <meta property="og:type" content="website">
@@ -76,6 +83,12 @@ td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
 .glossary .term{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.85rem .95rem}
 .glossary dt{font-weight:800;font-size:1rem;margin-bottom:.3rem}
 .glossary dd{margin:0;color:#3c362e;font-size:.92rem}
+.faq{margin:.6rem 0 1.6rem}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:.7rem .95rem;margin-bottom:.55rem}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin:.5rem 0;color:#3c362e;font-size:.94rem}
+.faq details ul{margin:.4rem 0;padding-left:1.3rem;color:#3c362e;font-size:.94rem}
 footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted);font-size:.88rem}
 @media (max-width:640px){h1{font-size:1.45rem}.card .count{font-size:1.35rem}}
 </style>
@@ -116,6 +129,29 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
     <div class="term"><dt>朗読用（アナギグノスコメナ）</dt><dd>東方正教会などで「読まれる書」とされ、礼拝や教育での朗読に用いられるが、正典とは区別される書物。</dd></div>
     <div class="term"><dt>付録／議論</dt><dd>聖書の巻末付録として印刷される書物（付録）、および教会・版によって扱いが一様でない書物（議論）。本サイトでは公称書数には数えていません。</dd></div>
   </dl>
+  <h2 style="font-size:1.15rem;margin:1.6rem 0 0">よくある質問（FAQ）</h2>
+  <div class="faq">
+    <details><summary>Q1. なぜこの9つの伝統を選んでいるのですか？</summary>
+      <p>旧約の範囲・数え方の違い、新約の書数の揺れ、外典の位置づけのグラデーション、同じ公称書数（81書）でも構成が異なるケースなど、正典比較の主要な論点を最小限の列数で網羅できるように選定しています。</p>
+      <ul>
+        <li>サマリア人はモーセ五書のみ（5書）の伝統、シリア語ペシッタは伝統的に新約22書とする系統、聖公会はプロテスタントと同じ66書を正典としつつ外典を朗読用と明文化する例として収録しています。</li>
+        <li>エチオピア正教会は狭義（54＋27）と広義（46＋35）で新約の書数ごと構造が変わるため、2列に分けています。</li>
+      </ul></details>
+    <details><summary>Q2. タナハ（24書）とプロテスタント旧約（39書）は中身が違うのですか？</summary>
+      <p>収録されている書物の内容は同じで、数え方と並び順が異なります。タナハではサムエル記・列王記・歴代誌の上下やエズラ記とネヘミヤ記をそれぞれ1書、十二小預言書をまとめて1書と数えるため、合計24書になります。また、プロテスタント旧約は預言書（マラキ書）で終わるのに対し、タナハは諸書（歴代誌）で終わります。</p></details>
+    <details><summary>Q3. 新約聖書はどのキリスト教伝統でも27書で同じではないのですか？</summary>
+      <p>多くの伝統で27書が共通していますが、すべてではありません。伝統的なシリア語ペシッタは22書（ペトロの手紙二・ヨハネの手紙二・ヨハネの手紙三・ユダの手紙・ヨハネの黙示録を含まない）、エチオピア正教会（広義）は教会規程書8書を加えた35書を新約として数えます。</p></details>
+    <details><summary>Q4. 「聖典」「正典」「第2正典」「外典」「朗読用」はどう違いますか？</summary>
+      <p>伝統ごとに書物の位置づけや呼び方が異なるため、本サイトではそれぞれの伝統の扱いに近いラベルを当てています。詳しくは上の「用語の定義」をご覧ください。</p>
+      <ul>
+        <li>聖典／正典：各伝統で規範的な書物として認められているもの（ユダヤ教・サマリア人では「聖典」、キリスト教では「正典」と表記）。</li>
+        <li>第2正典：カトリックで正典に含まれるが、ヘブライ語聖書（タナハ）にはない書物群。</li>
+        <li>外典／朗読用／付録：正典の数には含めないものの、教訓や礼拝での朗読・参考として伝統的に読まれてきた書物。</li>
+        <li>議論（係争・版により異なる）：同じ伝統内でも教会や版によって扱いが分かれるもの。</li>
+      </ul></details>
+    <details><summary>Q5. 伝統内でも扱いが分かれる書物や、未収録の伝統はどう扱っていますか？</summary>
+      <p>同じ伝統内でも教会や版によって位置づけが異なる書物（東方正教会の一部やシリア語ペシッタの旧約外典など）は、推定で埋めずに「議論」や「付録」として記録し、各セルの注記とリポジトリのREADMEに明記しています。また、本プロジェクトは「正しい正典」を決めるものではなく、伝統ごとの主張を並べて比較することを目的としています。</p></details>
+  </div>
 </main>
 <footer>
   <p>データ：CC0／コード：MIT。判定の出典と未確定部分は
