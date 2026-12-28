@@ -848,10 +848,10 @@
         "en": "Protestant"
       },
       "declared_count": 66,
-      "counting_note": "旧約39書と新約27書の計66書。第2正典にあたる書物は「外典」として正典の数に含めない。 外典を印刷するかどうか、どこに置くかは版・教派により異なるため、本データでは ルター訳以来の「旧約と新約の間に置く」形を代表例として記録する。",
+      "counting_note": "旧約39書と新約27書の計66書。第2正典にあたる書物は「外典」として正典の数に含めない。 外典を印刷するかどうか、どこに置くかは版・教派により異なるため、本データでは 欽定訳（KJV）以来の英語圏プロテスタント外典15書を、旧約と新約の間に置く形を代表例として記録する。",
       "sources": [
         "ウェストミンスター信仰告白 第1章（正典書目）",
-        "マルティン・ルター訳聖書における外典の配置に関する学術的記述"
+        "欽定訳（KJV）1611年版の外典15書の書目と配置"
       ]
     },
     {
@@ -2520,7 +2520,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 20,
+      "order": 21,
       "work_id": "1MA",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2531,7 +2531,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 21,
+      "order": 22,
       "work_id": "2MA",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2542,7 +2542,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 22,
+      "order": 23,
       "work_id": "JOB",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2553,7 +2553,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 23,
+      "order": 24,
       "work_id": "PSA",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2564,7 +2564,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 24,
+      "order": 25,
       "work_id": "PRO",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2575,7 +2575,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 25,
+      "order": 26,
       "work_id": "ECC",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2586,7 +2586,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 26,
+      "order": 27,
       "work_id": "SNG",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2597,7 +2597,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 27,
+      "order": 28,
       "work_id": "WIS",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2608,7 +2608,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 28,
+      "order": 29,
       "work_id": "SIR",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2619,7 +2619,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 29,
+      "order": 30,
       "work_id": "ISA",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2630,7 +2630,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 30,
+      "order": 31,
       "work_id": "JER",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2641,7 +2641,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 31,
+      "order": 32,
       "work_id": "LAM",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2652,7 +2652,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 32,
+      "order": 33,
       "work_id": "BAR",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2664,7 +2664,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 33,
+      "order": 35,
       "work_id": "EZK",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2675,7 +2675,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 34,
+      "order": 36,
       "work_id": "DAN",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2687,7 +2687,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 35,
+      "order": 40,
       "work_id": "HOS",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2698,7 +2698,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 36,
+      "order": 41,
       "work_id": "JOL",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2709,7 +2709,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 37,
+      "order": 42,
       "work_id": "AMO",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2720,7 +2720,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 38,
+      "order": 43,
       "work_id": "OBA",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2731,7 +2731,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 39,
+      "order": 44,
       "work_id": "JON",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2742,7 +2742,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 40,
+      "order": 45,
       "work_id": "MIC",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2753,7 +2753,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 41,
+      "order": 46,
       "work_id": "NAM",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2764,7 +2764,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 42,
+      "order": 47,
       "work_id": "HAB",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2775,7 +2775,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 43,
+      "order": 48,
       "work_id": "ZEP",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2786,7 +2786,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 44,
+      "order": 49,
       "work_id": "HAG",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2797,7 +2797,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 45,
+      "order": 50,
       "work_id": "ZEC",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2808,7 +2808,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 46,
+      "order": 51,
       "work_id": "MAL",
       "section": "旧約聖書",
       "status": "canonical",
@@ -2819,7 +2819,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 47,
+      "order": 20,
       "work_id": "EST_ADD",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2831,7 +2831,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 48,
+      "order": 34,
       "work_id": "LJE",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2843,7 +2843,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 49,
+      "order": 37,
       "work_id": "AZR",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2855,7 +2855,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 50,
+      "order": 38,
       "work_id": "SUS",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -2867,7 +2867,7 @@
     },
     {
       "tradition_id": "catholic",
-      "order": 51,
+      "order": 39,
       "work_id": "BEL",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3433,7 +3433,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 21,
+      "order": 22,
       "work_id": "1MA",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3444,7 +3444,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 22,
+      "order": 23,
       "work_id": "2MA",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3455,7 +3455,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 23,
+      "order": 24,
       "work_id": "3MA",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3466,7 +3466,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 24,
+      "order": 25,
       "work_id": "JOB",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3477,7 +3477,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 25,
+      "order": 26,
       "work_id": "PSA",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3489,7 +3489,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 26,
+      "order": 27,
       "work_id": "PRO",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3500,7 +3500,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 27,
+      "order": 28,
       "work_id": "ECC",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3511,7 +3511,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 28,
+      "order": 29,
       "work_id": "SNG",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3522,7 +3522,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 29,
+      "order": 30,
       "work_id": "WIS",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3533,7 +3533,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 30,
+      "order": 31,
       "work_id": "SIR",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3544,7 +3544,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 31,
+      "order": 32,
       "work_id": "ISA",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3555,7 +3555,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 32,
+      "order": 33,
       "work_id": "JER",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3566,7 +3566,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 33,
+      "order": 34,
       "work_id": "LAM",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3577,7 +3577,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 34,
+      "order": 35,
       "work_id": "BAR",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3588,7 +3588,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 35,
+      "order": 36,
       "work_id": "LJE",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3599,7 +3599,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 36,
+      "order": 37,
       "work_id": "EZK",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3610,7 +3610,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 37,
+      "order": 38,
       "work_id": "DAN",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3622,7 +3622,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 38,
+      "order": 42,
       "work_id": "HOS",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3633,7 +3633,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 39,
+      "order": 43,
       "work_id": "JOL",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3644,7 +3644,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 40,
+      "order": 44,
       "work_id": "AMO",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3655,7 +3655,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 41,
+      "order": 45,
       "work_id": "OBA",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3666,7 +3666,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 42,
+      "order": 46,
       "work_id": "JON",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3677,7 +3677,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 43,
+      "order": 47,
       "work_id": "MIC",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3688,7 +3688,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 44,
+      "order": 48,
       "work_id": "NAM",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3699,7 +3699,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 45,
+      "order": 49,
       "work_id": "HAB",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3710,7 +3710,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 46,
+      "order": 50,
       "work_id": "ZEP",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3721,7 +3721,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 47,
+      "order": 51,
       "work_id": "HAG",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3732,7 +3732,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 48,
+      "order": 52,
       "work_id": "ZEC",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3743,7 +3743,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 49,
+      "order": 53,
       "work_id": "MAL",
       "section": "旧約聖書",
       "status": "canonical",
@@ -3754,7 +3754,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 50,
+      "order": 21,
       "work_id": "EST_ADD",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3766,7 +3766,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 51,
+      "order": 54,
       "work_id": "PS151",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3778,7 +3778,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 52,
+      "order": 55,
       "work_id": "MAN",
       "section": "旧約聖書",
       "status": "disputed",
@@ -3790,7 +3790,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 53,
+      "order": 39,
       "work_id": "AZR",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3802,7 +3802,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 54,
+      "order": 40,
       "work_id": "SUS",
       "section": "旧約聖書",
       "status": "deuterocanonical",
@@ -3814,7 +3814,7 @@
     },
     {
       "tradition_id": "eastern-orthodox",
-      "order": 55,
+      "order": 41,
       "work_id": "BEL",
       "section": "旧約聖書",
       "status": "deuterocanonical",

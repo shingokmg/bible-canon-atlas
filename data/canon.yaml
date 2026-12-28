@@ -1297,7 +1297,7 @@ entries:
   note: ギリシア語追加部分を含む形で読まれる。
   unit: est
 - tradition_id: catholic
-  order: 20
+  order: 21
   work_id: 1MA
   section: 旧約聖書
   status: deuterocanonical
@@ -1306,7 +1306,7 @@ entries:
   unit_count: 1
   unit: 1ma
 - tradition_id: catholic
-  order: 21
+  order: 22
   work_id: 2MA
   section: 旧約聖書
   status: deuterocanonical
@@ -1315,7 +1315,7 @@ entries:
   unit_count: 1
   unit: 2ma
 - tradition_id: catholic
-  order: 22
+  order: 23
   work_id: JOB
   section: 旧約聖書
   status: canonical
@@ -1324,7 +1324,7 @@ entries:
   unit_count: 1
   unit: job
 - tradition_id: catholic
-  order: 23
+  order: 24
   work_id: PSA
   section: 旧約聖書
   status: canonical
@@ -1333,7 +1333,7 @@ entries:
   unit_count: 1
   unit: psa
 - tradition_id: catholic
-  order: 24
+  order: 25
   work_id: PRO
   section: 旧約聖書
   status: canonical
@@ -1342,7 +1342,7 @@ entries:
   unit_count: 1
   unit: pro
 - tradition_id: catholic
-  order: 25
+  order: 26
   work_id: ECC
   section: 旧約聖書
   status: canonical
@@ -1351,7 +1351,7 @@ entries:
   unit_count: 1
   unit: ecc
 - tradition_id: catholic
-  order: 26
+  order: 27
   work_id: SNG
   section: 旧約聖書
   status: canonical
@@ -1360,7 +1360,7 @@ entries:
   unit_count: 1
   unit: sng
 - tradition_id: catholic
-  order: 27
+  order: 28
   work_id: WIS
   section: 旧約聖書
   status: deuterocanonical
@@ -1369,7 +1369,7 @@ entries:
   unit_count: 1
   unit: wis
 - tradition_id: catholic
-  order: 28
+  order: 29
   work_id: SIR
   section: 旧約聖書
   status: deuterocanonical
@@ -1378,7 +1378,7 @@ entries:
   unit_count: 1
   unit: sir
 - tradition_id: catholic
-  order: 29
+  order: 30
   work_id: ISA
   section: 旧約聖書
   status: canonical
@@ -1387,7 +1387,7 @@ entries:
   unit_count: 1
   unit: isa
 - tradition_id: catholic
-  order: 30
+  order: 31
   work_id: JER
   section: 旧約聖書
   status: canonical
@@ -1396,7 +1396,7 @@ entries:
   unit_count: 1
   unit: jer
 - tradition_id: catholic
-  order: 31
+  order: 32
   work_id: LAM
   section: 旧約聖書
   status: canonical
@@ -1405,7 +1405,7 @@ entries:
   unit_count: 1
   unit: lam
 - tradition_id: catholic
-  order: 32
+  order: 33
   work_id: BAR
   section: 旧約聖書
   status: deuterocanonical
@@ -1415,7 +1415,7 @@ entries:
   note: エレミヤの手紙を第6章として含む。
   unit: bar
 - tradition_id: catholic
-  order: 33
+  order: 35
   work_id: EZK
   section: 旧約聖書
   status: canonical
@@ -1424,7 +1424,7 @@ entries:
   unit_count: 1
   unit: ezk
 - tradition_id: catholic
-  order: 34
+  order: 36
   work_id: DAN
   section: 旧約聖書
   status: canonical
@@ -1434,7 +1434,7 @@ entries:
   note: アザルヤの祈り、スザンナ、ベルと竜を含む形で読まれる。
   unit: dan
 - tradition_id: catholic
-  order: 35
+  order: 40
   work_id: HOS
   section: 旧約聖書
   status: canonical
@@ -1443,7 +1443,7 @@ entries:
   unit_count: 1
   unit: hos
 - tradition_id: catholic
-  order: 36
+  order: 41
   work_id: JOL
   section: 旧約聖書
   status: canonical
@@ -1452,7 +1452,7 @@ entries:
   unit_count: 1
   unit: jol
 - tradition_id: catholic
-  order: 37
+  order: 42
   work_id: AMO
   section: 旧約聖書
   status: canonical
@@ -1461,7 +1461,7 @@ entries:
   unit_count: 1
   unit: amo
 - tradition_id: catholic
-  order: 38
+  order: 43
   work_id: OBA
   section: 旧約聖書
   status: canonical
@@ -1470,7 +1470,7 @@ entries:
   unit_count: 1
   unit: oba
 - tradition_id: catholic
-  order: 39
+  order: 44
   work_id: JON
   section: 旧約聖書
   status: canonical
@@ -1479,7 +1479,7 @@ entries:
   unit_count: 1
   unit: jon
 - tradition_id: catholic
-  order: 40
+  order: 45
   work_id: MIC
   section: 旧約聖書
   status: canonical
@@ -1488,7 +1488,7 @@ entries:
   unit_count: 1
   unit: mic
 - tradition_id: catholic
-  order: 41
+  order: 46
   work_id: NAM
   section: 旧約聖書
   status: canonical
@@ -1497,7 +1497,7 @@ entries:
   unit_count: 1
   unit: nam
 - tradition_id: catholic
-  order: 42
+  order: 47
   work_id: HAB
   section: 旧約聖書
   status: canonical
@@ -1506,7 +1506,7 @@ entries:
   unit_count: 1
   unit: hab
 - tradition_id: catholic
-  order: 43
+  order: 48
   work_id: ZEP
   section: 旧約聖書
   status: canonical
@@ -1515,7 +1515,7 @@ entries:
   unit_count: 1
   unit: zep
 - tradition_id: catholic
-  order: 44
+  order: 49
   work_id: HAG
   section: 旧約聖書
   status: canonical
@@ -1524,7 +1524,7 @@ entries:
   unit_count: 1
   unit: hag
 - tradition_id: catholic
-  order: 45
+  order: 50
   work_id: ZEC
   section: 旧約聖書
   status: canonical
@@ -1533,7 +1533,7 @@ entries:
   unit_count: 1
   unit: zec
 - tradition_id: catholic
-  order: 46
+  order: 51
   work_id: MAL
   section: 旧約聖書
   status: canonical
@@ -1542,7 +1542,7 @@ entries:
   unit_count: 1
   unit: mal
 - tradition_id: catholic
-  order: 47
+  order: 20
   work_id: EST_ADD
   section: 旧約聖書
   status: deuterocanonical
@@ -1552,7 +1552,7 @@ entries:
   note: エステル記本文内に置かれ、独立した書としては数えない。
   unit: est_add
 - tradition_id: catholic
-  order: 48
+  order: 34
   work_id: LJE
   section: 旧約聖書
   status: deuterocanonical
@@ -1562,7 +1562,7 @@ entries:
   note: バルク書第6章として置かれ、独立した書としては数えない。
   unit: lje
 - tradition_id: catholic
-  order: 49
+  order: 37
   work_id: AZR
   section: 旧約聖書
   status: deuterocanonical
@@ -1572,7 +1572,7 @@ entries:
   note: ダニエル書本文内に置かれる。
   unit: azr
 - tradition_id: catholic
-  order: 50
+  order: 38
   work_id: SUS
   section: 旧約聖書
   status: deuterocanonical
@@ -1582,7 +1582,7 @@ entries:
   note: ダニエル書本文内に置かれる。
   unit: sus
 - tradition_id: catholic
-  order: 51
+  order: 39
   work_id: BEL
   section: 旧約聖書
   status: deuterocanonical
@@ -2046,7 +2046,7 @@ entries:
   note: ギリシア語追加部分を含む形で読まれる。
   unit: est
 - tradition_id: eastern-orthodox
-  order: 21
+  order: 22
   work_id: 1MA
   section: 旧約聖書
   status: deuterocanonical
@@ -2055,7 +2055,7 @@ entries:
   unit_count: 1
   unit: 1ma
 - tradition_id: eastern-orthodox
-  order: 22
+  order: 23
   work_id: 2MA
   section: 旧約聖書
   status: deuterocanonical
@@ -2064,7 +2064,7 @@ entries:
   unit_count: 1
   unit: 2ma
 - tradition_id: eastern-orthodox
-  order: 23
+  order: 24
   work_id: 3MA
   section: 旧約聖書
   status: deuterocanonical
@@ -2073,7 +2073,7 @@ entries:
   unit_count: 1
   unit: 3ma
 - tradition_id: eastern-orthodox
-  order: 24
+  order: 25
   work_id: JOB
   section: 旧約聖書
   status: canonical
@@ -2082,7 +2082,7 @@ entries:
   unit_count: 1
   unit: job
 - tradition_id: eastern-orthodox
-  order: 25
+  order: 26
   work_id: PSA
   section: 旧約聖書
   status: canonical
@@ -2092,7 +2092,7 @@ entries:
   note: 詩篇151篇を含む伝統がある。
   unit: psa
 - tradition_id: eastern-orthodox
-  order: 26
+  order: 27
   work_id: PRO
   section: 旧約聖書
   status: canonical
@@ -2101,7 +2101,7 @@ entries:
   unit_count: 1
   unit: pro
 - tradition_id: eastern-orthodox
-  order: 27
+  order: 28
   work_id: ECC
   section: 旧約聖書
   status: canonical
@@ -2110,7 +2110,7 @@ entries:
   unit_count: 1
   unit: ecc
 - tradition_id: eastern-orthodox
-  order: 28
+  order: 29
   work_id: SNG
   section: 旧約聖書
   status: canonical
@@ -2119,7 +2119,7 @@ entries:
   unit_count: 1
   unit: sng
 - tradition_id: eastern-orthodox
-  order: 29
+  order: 30
   work_id: WIS
   section: 旧約聖書
   status: deuterocanonical
@@ -2128,7 +2128,7 @@ entries:
   unit_count: 1
   unit: wis
 - tradition_id: eastern-orthodox
-  order: 30
+  order: 31
   work_id: SIR
   section: 旧約聖書
   status: deuterocanonical
@@ -2137,7 +2137,7 @@ entries:
   unit_count: 1
   unit: sir
 - tradition_id: eastern-orthodox
-  order: 31
+  order: 32
   work_id: ISA
   section: 旧約聖書
   status: canonical
@@ -2146,7 +2146,7 @@ entries:
   unit_count: 1
   unit: isa
 - tradition_id: eastern-orthodox
-  order: 32
+  order: 33
   work_id: JER
   section: 旧約聖書
   status: canonical
@@ -2155,7 +2155,7 @@ entries:
   unit_count: 1
   unit: jer
 - tradition_id: eastern-orthodox
-  order: 33
+  order: 34
   work_id: LAM
   section: 旧約聖書
   status: canonical
@@ -2164,7 +2164,7 @@ entries:
   unit_count: 1
   unit: lam
 - tradition_id: eastern-orthodox
-  order: 34
+  order: 35
   work_id: BAR
   section: 旧約聖書
   status: deuterocanonical
@@ -2173,7 +2173,7 @@ entries:
   unit_count: 1
   unit: bar
 - tradition_id: eastern-orthodox
-  order: 35
+  order: 36
   work_id: LJE
   section: 旧約聖書
   status: deuterocanonical
@@ -2182,7 +2182,7 @@ entries:
   unit_count: 1
   unit: lje
 - tradition_id: eastern-orthodox
-  order: 36
+  order: 37
   work_id: EZK
   section: 旧約聖書
   status: canonical
@@ -2191,7 +2191,7 @@ entries:
   unit_count: 1
   unit: ezk
 - tradition_id: eastern-orthodox
-  order: 37
+  order: 38
   work_id: DAN
   section: 旧約聖書
   status: canonical
@@ -2201,7 +2201,7 @@ entries:
   note: ギリシア語追加部分を含む形で読まれる。
   unit: dan
 - tradition_id: eastern-orthodox
-  order: 38
+  order: 42
   work_id: HOS
   section: 旧約聖書
   status: canonical
@@ -2210,7 +2210,7 @@ entries:
   unit_count: 1
   unit: hos
 - tradition_id: eastern-orthodox
-  order: 39
+  order: 43
   work_id: JOL
   section: 旧約聖書
   status: canonical
@@ -2219,7 +2219,7 @@ entries:
   unit_count: 1
   unit: jol
 - tradition_id: eastern-orthodox
-  order: 40
+  order: 44
   work_id: AMO
   section: 旧約聖書
   status: canonical
@@ -2228,7 +2228,7 @@ entries:
   unit_count: 1
   unit: amo
 - tradition_id: eastern-orthodox
-  order: 41
+  order: 45
   work_id: OBA
   section: 旧約聖書
   status: canonical
@@ -2237,7 +2237,7 @@ entries:
   unit_count: 1
   unit: oba
 - tradition_id: eastern-orthodox
-  order: 42
+  order: 46
   work_id: JON
   section: 旧約聖書
   status: canonical
@@ -2246,7 +2246,7 @@ entries:
   unit_count: 1
   unit: jon
 - tradition_id: eastern-orthodox
-  order: 43
+  order: 47
   work_id: MIC
   section: 旧約聖書
   status: canonical
@@ -2255,7 +2255,7 @@ entries:
   unit_count: 1
   unit: mic
 - tradition_id: eastern-orthodox
-  order: 44
+  order: 48
   work_id: NAM
   section: 旧約聖書
   status: canonical
@@ -2264,7 +2264,7 @@ entries:
   unit_count: 1
   unit: nam
 - tradition_id: eastern-orthodox
-  order: 45
+  order: 49
   work_id: HAB
   section: 旧約聖書
   status: canonical
@@ -2273,7 +2273,7 @@ entries:
   unit_count: 1
   unit: hab
 - tradition_id: eastern-orthodox
-  order: 46
+  order: 50
   work_id: ZEP
   section: 旧約聖書
   status: canonical
@@ -2282,7 +2282,7 @@ entries:
   unit_count: 1
   unit: zep
 - tradition_id: eastern-orthodox
-  order: 47
+  order: 51
   work_id: HAG
   section: 旧約聖書
   status: canonical
@@ -2291,7 +2291,7 @@ entries:
   unit_count: 1
   unit: hag
 - tradition_id: eastern-orthodox
-  order: 48
+  order: 52
   work_id: ZEC
   section: 旧約聖書
   status: canonical
@@ -2300,7 +2300,7 @@ entries:
   unit_count: 1
   unit: zec
 - tradition_id: eastern-orthodox
-  order: 49
+  order: 53
   work_id: MAL
   section: 旧約聖書
   status: canonical
@@ -2309,7 +2309,7 @@ entries:
   unit_count: 1
   unit: mal
 - tradition_id: eastern-orthodox
-  order: 50
+  order: 21
   work_id: EST_ADD
   section: 旧約聖書
   status: deuterocanonical
@@ -2319,7 +2319,7 @@ entries:
   note: エステル記本文内に置かれる。
   unit: est_add
 - tradition_id: eastern-orthodox
-  order: 51
+  order: 54
   work_id: PS151
   section: 旧約聖書
   status: deuterocanonical
@@ -2329,7 +2329,7 @@ entries:
   note: 詩篇の一部として置かれることが多く、独立した書としては数えない。
   unit: ps151
 - tradition_id: eastern-orthodox
-  order: 52
+  order: 55
   work_id: MAN
   section: 旧約聖書
   status: disputed
@@ -2339,7 +2339,7 @@ entries:
   note: 頌歌（オーデー）とともに置かれる版があり、数え方は版により異なる。
   unit: man
 - tradition_id: eastern-orthodox
-  order: 53
+  order: 39
   work_id: AZR
   section: 旧約聖書
   status: deuterocanonical
@@ -2349,7 +2349,7 @@ entries:
   note: ダニエル書本文内に置かれる。
   unit: azr
 - tradition_id: eastern-orthodox
-  order: 54
+  order: 40
   work_id: SUS
   section: 旧約聖書
   status: deuterocanonical
@@ -2359,7 +2359,7 @@ entries:
   note: ダニエル書本文内に置かれる。
   unit: sus
 - tradition_id: eastern-orthodox
-  order: 55
+  order: 41
   work_id: BEL
   section: 旧約聖書
   status: deuterocanonical

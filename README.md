@@ -1,6 +1,6 @@
 # bible-canon-atlas（正典アトラス）
 
-**サイト**：[https://shingokmg.github.io/bible-canon-atlas/](https://shingokmg.github.io/bible-canon-atlas/)（マトリクス表示・検索・絞り込み。`#1EN/ethiopian-narrow` のように書物×伝統へ直接リンクできます）
+**サイト**：[https://shingokmg.github.io/bible-canon-atlas/](https://shingokmg.github.io/bible-canon-atlas/)（マトリクス表示・検索。`#1EN/ethiopian-narrow` のように書物×伝統へ直接リンクできます）
 
 伝統ごとに異なる「聖書」の範囲・並び・位置づけを、機械可読なデータとして比較できるようにするプロジェクトです。
 聖書本文は扱いません。扱うのは、どの伝統が、どの書物を、どのように位置づけ、どの順序で数えるかというメタデータのみです。
@@ -51,7 +51,7 @@ python3 tools/build_site.py # docs/index.html を生成（単一ファイル、�
 
 ## サイト
 
-`docs/index.html` は単一ファイルの静的サイトです（GitHub Pagesの /docs 公開に対応）。伝統ごとの書数カード、書物×伝統のマトリクス（ステータスで色分け）、書名検索、「キリスト教伝統の間で扱いが分かれる書だけ」の絞り込み、セルをクリックすると区分・並び順・数え方・出典を表示します。GitHub Pages等にそのまま置けます。
+`docs/index.html` は単一ファイルの静的サイトです（GitHub Pagesの /docs 公開に対応）。伝統ごとの書数カード、書物×伝統のマトリクス（ステータスで色分け）、書名検索、セルをクリックすると区分・並び順・数え方・出典を表示します。GitHub Pages等にそのまま置けます。
 
 ## 出典方針
 
