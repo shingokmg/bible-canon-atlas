@@ -115,9 +115,9 @@ table{border-collapse:separate;border-spacing:0;font-size:.85rem;min-width:980px
 th,td{padding:.32rem .45rem;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 thead th{position:sticky;top:0;background:#f3efe6;z-index:2;font-size:.8rem}
 th.work,td.work{position:sticky;left:0;background:var(--surface);text-align:left;z-index:1;
-  font-weight:600;min-width:11rem}
+  font-weight:600;min-width:9.5rem;max-width:11rem;white-space:normal;line-height:1.35}
 thead th.work{background:#f3efe6;z-index:3}
-td.work .en{color:var(--muted);font-weight:400;font-size:.78rem;margin-left:.4rem}
+td.work .en{display:block;color:var(--muted);font-weight:400;font-size:.75rem;margin-top:.1rem}
 td.cell{cursor:pointer;min-width:4.6rem}
 td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
 .st-canonical{background:#dcead9}.st-deuterocanonical{background:#e7efcf}
