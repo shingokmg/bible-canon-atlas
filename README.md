@@ -1,4 +1,4 @@
-# bible-canon-atlas（正典アトラス）
+# bible-canon-atlas（聖書正典アトラス）
 
 **サイト**：[https://shingokmg.github.io/bible-canon-atlas/](https://shingokmg.github.io/bible-canon-atlas/)（マトリクス表示・検索。`#1EN/ethiopian-narrow` のように書物×伝統へ直接リンクできます）
 

@@ -69,14 +69,14 @@ html = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>正典アトラス｜伝統で異なる聖書の範囲・外典・第2正典を比較するデータセット</title>
+<title>聖書正典アトラス｜伝統で異なる聖書の範囲・外典・第2正典を比較するデータセット</title>
 <meta name="description" content="聖書の正典は伝統ごとに異なる。タナハ24書、プロテスタント66書、カトリック73書、エチオピア正教会81書まで、9伝統×100書の範囲・並び・外典／第2正典の位置づけを比較できるCC0データセットと可視化。">
 <link rel="canonical" href="https://shingokmg.github.io/bible-canon-atlas/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dataset",
- "name":"正典アトラス（Bible Canon Atlas）",
+ "name":"聖書正典アトラス（Bible Canon Atlas）",
  "description":"伝統ごとに異なる聖書の範囲・並び・位置づけを比較するデータセット。9伝統×100書。",
  "url":"https://shingokmg.github.io/bible-canon-atlas/",
  "license":"https://creativecommons.org/publicdomain/zero/1.0/",
@@ -93,7 +93,7 @@ html = """<!DOCTYPE html>
  {"@type":"Question","name":"新約聖書はどのキリスト教伝統でも27書で同じではないのですか？",
   "acceptedAnswer":{"@type":"Answer","text":"多くの伝統で27書が共通していますが、伝統的なシリア語ペシッタは22書、エチオピア正教会（広義）は教会規程書8書を加えた35書を新約として数えます。"}}]}
 </script>
-<meta property="og:title" content="正典アトラス | Bible Canon Atlas">
+<meta property="og:title" content="聖書正典アトラス | Bible Canon Atlas">
 <meta property="og:description" content="伝統ごとに異なる「聖書」の範囲・並び・位置づけを比較するデータと可視化。9伝統×100書、データはCC0。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shingokmg.github.io/bible-canon-atlas/">
@@ -198,7 +198,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
 </head>
 <body>
 <header>
-  <h1>正典アトラス</h1>
+  <h1>聖書正典アトラス</h1>
   <p class="sub">伝統ごとに異なる「聖書」の範囲・並び・位置づけを比較するデータと可視化。
   タナハ24書、プロテスタント66書、カトリック73書、東方正教会76書、エチオピア正教会81書。
   同じ書が、ある伝統では正典、別の伝統では外典・第2正典になる。その食い違い自体を並べて保持します。本文は扱いません。</p>

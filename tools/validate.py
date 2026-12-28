@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""正典アトラスのデータ検証。
+"""聖書正典アトラスのデータ検証。
 
 - スキーマ検証（schema/canon.schema.json。jsonschema があれば使い、
   なければ同等の型チェック・未知キー検出を自前で行う）
