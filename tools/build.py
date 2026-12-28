@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dist/matrix.csv と dist/canon.json を生成する。"""
+"""dist/matrix.csv、dist/entries.csv、dist/canon.json を生成する。"""
 import csv
 import json
 from pathlib import Path
@@ -33,12 +33,23 @@ def main():
                 row.append(e["status"] if e else "not_included")
             writer.writerow(row)
 
+    with open(dist / "entries.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["tradition_id", "work_id", "status", "label",
+                         "counts_toward_total", "unit", "unit_count", "order", "section"])
+        trad_order = {t["id"]: i for i, t in enumerate(traditions)}
+        for e in sorted(entries, key=lambda e: (trad_order[e["tradition_id"]], e["order"])):
+            writer.writerow([e["tradition_id"], e["work_id"], e["status"],
+                             e["label_in_tradition"],
+                             str(e["counts_toward_total"]).lower(),
+                             e["unit"], e["unit_count"], e["order"], e["section"]])
+
     payload = {"works": works, "traditions": traditions, "entries": entries}
     with open(dist / "canon.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    print(f"wrote {dist / 'matrix.csv'} and {dist / 'canon.json'}")
+    print(f"wrote {dist / 'matrix.csv'}, {dist / 'entries.csv'} and {dist / 'canon.json'}")
 
 
 if __name__ == "__main__":

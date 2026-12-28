@@ -1,1 +1,198 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","definitions":{"canon_entry":{"properties":{"counts_toward_total":{"type":"boolean"},"label_in_tradition":{"type":"string"},"note":{"type":"string"},"order":{"minimum":1,"type":"integer"},"section":{"type":"string"},"status":{"enum":["canonical","deuterocanonical","apocrypha","appendix","reading","disputed"],"type":"string"},"tradition_id":{"type":"string"},"unit":{"type":"string"},"unit_count":{"minimum":1,"type":"integer"},"work_id":{"type":"string"}},"required":["tradition_id","work_id","status","label_in_tradition","section","order","unit","unit_count","counts_toward_total"],"type":"object"},"tradition":{"properties":{"counting_note":{"type":"string"},"declared_count":{"minimum":1,"type":"integer"},"id":{"type":"string"},"names":{"properties":{"en":{"type":"string"},"ja":{"type":"string"}},"required":["ja","en"],"type":"object"},"sources":{"items":{"type":"string"},"minItems":1,"type":"array"}},"required":["id","names","declared_count","counting_note","sources"],"type":"object"},"work":{"properties":{"aliases":{"items":{"type":"string"},"type":"array"},"category":{"enum":["torah","history","poetry-wisdom","prophets","gospel","epistle","apocalypse","church-order","other"],"type":"string"},"id":{"pattern":"^[A-Z0-9_]+$","type":"string"},"names":{"properties":{"en":{"type":"string"},"ja":{"type":"string"}},"required":["ja","en"],"type":"object"}},"required":["id","names","category"],"type":"object"}},"description":"data/works.yaml, data/traditions.yaml, data/canon.yaml の構造定義。tools/validate.py がこの定義に対応する検証を行う。","title":"bible-canon-atlas data files","type":"object"}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bible-canon-atlas data files",
+  "description": "data/works.yaml, data/traditions.yaml, data/canon.yaml の構造定義。トップレベルは各ファイルに対応し、tools/validate.py が jsonschema で検証する（未導入環境では同等の自前チェック）。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "works": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/work"
+      }
+    },
+    "traditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/tradition"
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/canon_entry"
+      }
+    }
+  },
+  "$defs": {
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "names": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ja": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "ja",
+            "en"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "torah",
+            "history",
+            "poetry-wisdom",
+            "prophets",
+            "gospel",
+            "epistle",
+            "apocalypse",
+            "church-order",
+            "other"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "names",
+        "category"
+      ]
+    },
+    "tradition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "names": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ja": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "ja",
+            "en"
+          ]
+        },
+        "declared_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "counting_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "names",
+        "declared_count",
+        "counting_note",
+        "sources"
+      ]
+    },
+    "canon_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tradition_id": {
+          "type": "string"
+        },
+        "work_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "canonical",
+            "deuterocanonical",
+            "apocrypha",
+            "appendix",
+            "reading",
+            "disputed"
+          ]
+        },
+        "label_in_tradition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "counts_toward_total": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tradition_id",
+        "work_id",
+        "status",
+        "label_in_tradition",
+        "section",
+        "order",
+        "unit",
+        "unit_count",
+        "counts_toward_total"
+      ]
+    }
+  }
+}

@@ -63,7 +63,13 @@ traditions:
       ユダの手紙、ヨハネの黙示録が含まれず、これらは後に別のシリア語訳で補われた。
       旧約については、第2正典にあたる書物がシリア語写本・版に伝わるものの、
       正典としての位置づけは教会・版により一様でないため、本データでは disputed として総数に含めない。
-      書物の並びも版により異なる。
+      disputed 17書の選定は特定の版の書目そのものではなく、本データの書物マスタにある旧約関連の
+      第2正典・外典相当書のうち、シリア語伝承が知られるものを記録したものである。
+      ライデン版（Peshitta Institute）にはエズラ記（ギリシア語）・エズラ記（ラテン語）・
+      ソロモンの詩篇・オーデー等も収録されるが、本データではエズラ記2書は disputed に含めておらず、
+      ソロモンの詩篇・オーデーは書物マスタ自体に未収録である。マカバイ記四・バルク書二は
+      ライデン版にも収録されるが、教会における位置づけの詳細は要確認。
+      書物の並びは代表版を特定しておらず、便宜上の並びであり、版により異なる。
     sources:
       - "Sebastian P. Brock, The Bible in the Syriac Tradition (2nd ed., 2006)"
       - "Peshitta Institute, The Old Testament in Syriac according to the Peshitta Version（書目構成）"
@@ -72,8 +78,11 @@ traditions:
     declared_count: 81
     counting_note: >-
       旧約54書と新約27書の計81書とする数え方。箴言を二部に分けて2書と数え、エノク書、ヨベル書、
-      メカビャン三書などを含む。エレミヤ関連文書やメカビャンの数え方には異説があり、
-      本データは公称総数81に一致する代表的な整理を採用し、異説がある箇所に注記を付けた。
+      メカビャン三書などを含む。ただし採用した整理（メカビャンを3書と数えること、
+      哀歌・エレミヤの手紙・バルク書四をまとめて数えること、シラ書を旧約末尾に置くこと）の
+      出典箇所は特定できていない（要確認）。Cowleyの狭義の整理ではメカビャン二・三を
+      合わせて数える形も知られており、シラ書を知恵文学のまとまりに置く整理もある。
+      本データは公称総数81に一致する一つの整理として記録し、異説がある箇所に注記を付けた。
     sources:
       - "R. W. Cowley, 'The Biblical Canon of the Ethiopian Orthodox Church Today,' Ostkirchliche Studien 23 (1974)"
       - "G. A. Mikre-Sellassie, 'The Bible and Its Canon in the Ethiopian Orthodox Church,' The Bible Translator 44 (1993)"

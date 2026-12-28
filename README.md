@@ -26,7 +26,9 @@
 
 ## データ構成
 
-- `data/works.yaml` — 書物マスタ（安定ID、日本語名・英語名、区分）
+- `data/works.yaml` — 書物マスタ（安定ID、日本語名・英語名、区分、別名）
+  - `category` 語彙: `torah`（モーセ五書）/ `history`（歴史書）/ `poetry-wisdom`（詩・知恵）/ `prophets`（預言書）/ `gospel`（福音書）/ `epistle`（手紙）/ `apocalypse`（黙示）/ `church-order`（教会規程）/ `other`（その他。現データでは未使用）
+  - `aliases`: 別名（例：伝道の書＝コヘレトの書）。サイトの書名検索の対象にもなります
 - `data/traditions.yaml` — 伝統マスタ（公称書数、数え方の注記、出典）
 - `data/canon.yaml` — 伝統×書物の位置づけ（正本データ）
   - `status`: `canonical` / `deuterocanonical` / `apocrypha` / `appendix` / `reading` / `disputed`
@@ -36,6 +38,7 @@
   - `counts_toward_total`: 公称書数に数えるかどうか
 - `schema/canon.schema.json` — データ構造の定義
 - `dist/matrix.csv` — 書物×伝統のステータス・マトリクス（生成物）
+- `dist/entries.csv` — ロング形式の全エントリ（生成物）。列は `tradition_id, work_id, status, label, counts_toward_total, unit, unit_count, order, section` で、マトリクスでは落ちるラベル・総数への算入・数え方の単位まで含みます
 - `dist/canon.json` — 全データのJSON版（生成物）
 
 記載のない組み合わせは、その伝統に含まれないことを意味します（マトリクスでは `not_included`）。
@@ -43,9 +46,9 @@
 ## 使い方
 
 ```bash
-pip install pyyaml
+pip install -r requirements.txt
 python3 tools/validate.py   # 検証：参照整合性、order、伝統ごとの書数照合
-python3 tools/build.py      # dist/matrix.csv と dist/canon.json を生成
+python3 tools/build.py      # dist/matrix.csv、dist/entries.csv、dist/canon.json を生成
 python3 tools/build_site.py # docs/index.html を生成（単一ファイル、依存なし）
 ```
 
@@ -62,9 +65,9 @@ python3 tools/build_site.py # docs/index.html を生成（単一ファイル、�
 ## 未確定・注意が必要な部分
 
 - 東方正教会：全教会を拘束する単一の書目定義はなく、マカバイ記四、エズラ記（ラテン語）、マナセの祈りの扱いは教会・版により異なります。本データは旧約49書という代表的な数え方を採用しています。
-- エチオピア正教会：「81書」に至る数え方が複数あり（狭義54＋27／広義46＋35）、エレミヤ関連文書やメカビャンの数え方にも異説があります。本データは公称総数に一致する代表的な整理を採用し、異説がある箇所に注記を付けています。
-- シリア語ペシッタ：旧約の第2正典にあたる書物の位置づけは教会・版により一様でないため `disputed` としています。書物の並びも版により異なります。
-- プロテスタント：外典を印刷するかどうか、どこに置くかは版・教派により異なります。本データではルター訳以来の配置を代表例として記録しています。
+- エチオピア正教会：「81書」に至る数え方が複数あり（狭義54＋27／広義46＋35）、エレミヤ関連文書やメカビャンの数え方にも異説があります。狭義で採用した整理（メカビャンを3書と数える、哀歌・エレミヤの手紙・バルク書四をまとめて数える、シラ書を旧約末尾に置く）の出典箇所は特定できていません（要確認）。Cowleyの狭義の整理ではメカビャン二・三を合わせて数える形も知られています。本データは公称総数に一致する一つの整理として記録しています。
+- シリア語ペシッタ：旧約の第2正典にあたる書物の位置づけは教会・版により一様でないため `disputed` としています。`disputed` 17書の選定は特定の版の書目そのものではなく、本データの書物マスタにある旧約関連の第2正典・外典相当書のうちシリア語伝承が知られるものを記録したものです。ライデン版（Peshitta Institute）にはエズラ記（ギリシア語）・エズラ記（ラテン語）・ソロモンの詩篇・オーデー等も収録されますが、本データではエズラ記2書は `disputed` に含めておらず、ソロモンの詩篇・オーデーは書物マスタ自体に未収録です。マカバイ記四・バルク書二の教会における位置づけの詳細は要確認です。書物の並びは代表版を特定しておらず、便宜上の並びです。
+- プロテスタント：外典を印刷するかどうか、どこに置くかは版・教派により異なります。本データでは欽定訳（KJV）以来の英語圏プロテスタント外典15書を代表例として記録しています。
 - タナハ：諸書の並びは伝統・版により異なる場合があります。
 
 ## ライセンス
@@ -72,6 +75,8 @@ python3 tools/build_site.py # docs/index.html を生成（単一ファイル、�
 - データ（`data/`, `dist/`）: CC0 1.0（`LICENSE-DATA`）
 - コード（`tools/`）: MIT（`LICENSE-CODE`）
 - 文書（README, DESIGN）: CC BY 4.0
+- サイト本体（`docs/index.html`）: データを埋め込んだ生成物のため、埋め込みデータ部分は CC0、表示・操作のコード部分は MIT として扱います
+- 画像（`docs/og.png`, `docs/favicon.svg`）: CC0 1.0
 
 ## 設計
 

@@ -14,7 +14,7 @@ STATUS_JA = {"canonical":"正典","deuterocanonical":"第2正典","apocrypha":"�
 STATUS_COLOR = {"canonical":"#2e6b34","deuterocanonical":"#7a9a3d","apocrypha":"#b07d2b",
   "appendix":"#8a7a5c","reading":"#4a7a8c","disputed":"#a34a3a","none":"#d8d2c4"}
 SHORT = {"扱いは版・教会により異なる":"議論","外典（朗読用）":"朗読",
-  "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ":"朗読","アナギグノスコメナ／付録":"朗読／付録"}
+  "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ（追加部分）":"朗読","アナギグノスコメナ／付録":"朗読／付録"}
 by_key = {(e["tradition_id"], e["work_id"]): e for e in data["entries"]}
 
 cards_html = "".join(
@@ -123,7 +123,7 @@ td.cell:hover,td.cell:focus-visible{outline:2px solid var(--accent);outline-offs
 .st-canonical{background:#dcead9}.st-deuterocanonical{background:#e7efcf}
 .st-apocrypha{background:#f3e3c2}.st-appendix{background:#e9e2d2}
 .st-reading{background:#d7e6ec}.st-disputed{background:#f2d7d0}
-.st-none{background:var(--none);color:#b9b0a0}
+.st-none{background:var(--none);color:#6f675c}
 #detail{margin-top:1rem;background:var(--surface);border:1px solid var(--line);
   border-radius:10px;padding:1rem 1.1rem;display:none}
 #detail h2{font-size:1.05rem;margin:0 0 .4rem}
@@ -222,7 +222,7 @@ const SHORT_TRAD = {"tanakh":"タナハ","samaritan":"サマリア人","protesta
   "ethiopian-narrow":"エチオピア（狭義）","ethiopian-broad":"エチオピア（広義）",
   "syriac-peshitta":"シリア語ペシッタ","anglican":"聖公会"};
 const SHORT = {"扱いは版・教会により異なる":"議論","外典（朗読用）":"朗読",
-  "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ":"朗読","アナギグノスコメナ／付録":"朗読／付録"};
+  "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ（追加部分）":"朗読","アナギグノスコメナ／付録":"朗読／付録"};
 const byKey = {};
 for(const e of DATA.entries) byKey[e.tradition_id+"|"+e.work_id]=e;
 
@@ -232,7 +232,8 @@ const table = document.getElementById("matrix");
 function render(){
   const q = document.getElementById("q").value.trim().toLowerCase();
   let works = DATA.works.filter(w=>{
-    if(q && !(w.names.ja.includes(q) || w.names.en.toLowerCase().includes(q) || w.id.toLowerCase().includes(q))) return false;
+    if(q && !(w.names.ja.includes(q) || w.names.en.toLowerCase().includes(q) || w.id.toLowerCase().includes(q)
+      || (w.aliases||[]).some(a=>a.toLowerCase().includes(q)))) return false;
     return true;
   });
   document.getElementById("shown").textContent = works.length+" / "+DATA.works.length+" 書を表示";
@@ -261,6 +262,17 @@ table.addEventListener("keydown",ev=>{
   const td = ev.target.closest("td.cell");
   if(td){ ev.preventDefault(); showDetail(td.dataset.t, td.dataset.w); }
 });
+function countingText(e){
+  if(!e.counts_toward_total) return "総数に含まない";
+  const sameUnit = DATA.entries.filter(x=>x.tradition_id===e.tradition_id && x.unit===e.unit);
+  if(sameUnit.length>1){
+    const names = sameUnit.slice().sort((a,b)=>a.order-b.order)
+      .map(x=>(DATA.works.find(w=>w.id===x.work_id)||{}).names?.ja||x.work_id);
+    return "総数に含む（"+names.join("・")+"を合わせて"+e.unit_count+"書）";
+  }
+  if(e.unit_count>1) return "総数に含む（この書を分けて"+e.unit_count+"書と数える）";
+  return "総数に含む（1書）";
+}
 function showDetail(tid, wid){
   const t = DATA.traditions.find(x=>x.id===tid);
   const w = DATA.works.find(x=>x.id===wid);
@@ -272,7 +284,7 @@ function showDetail(tid, wid){
   }else{
     body = `<p>位置づけ：<strong>${e.label_in_tradition||STATUS[e.status].ja}</strong>
       （ステータス：${STATUS[e.status].ja}）</p>
-      <p class="muted">区分：${e.section||"—"}／並び順：${e.order}／数え方：${e.counts_toward_total?("総数に含む（"+(e.unit_count||0)+"書）"):"総数に含まない"}</p>`
+      <p class="muted">区分：${e.section||"—"}／並び順：${e.order}／数え方：${countingText(e)}</p>`
       + (e.note?`<p>${e.note}</p>`:"");
   }
   box.innerHTML = `<h2>${w.names.ja}（${w.names.en}）× ${t.names.ja}</h2>${body}

@@ -94,6 +94,8 @@ works:
     ja: 詩篇
     en: Psalms
   category: poetry-wisdom
+  aliases:
+  - 詩編
 - id: PRO
   names:
     ja: 箴言
@@ -106,11 +108,14 @@ works:
   category: poetry-wisdom
   aliases:
   - 伝道の書
+  - コヘレトの言葉
 - id: SNG
   names:
     ja: 雅歌
     en: Song of Songs
   category: poetry-wisdom
+  aliases:
+  - ソロモンの歌
 - id: ISA
   names:
     ja: イザヤ書
@@ -126,6 +131,8 @@ works:
     ja: 哀歌
     en: Lamentations
   category: prophets
+  aliases:
+  - エレミヤの哀歌
 - id: EZK
   names:
     ja: エゼキエル書
@@ -201,26 +208,36 @@ works:
     ja: マタイによる福音書
     en: Matthew
   category: gospel
+  aliases:
+  - マタイ伝
 - id: MRK
   names:
     ja: マルコによる福音書
     en: Mark
   category: gospel
+  aliases:
+  - マルコ伝
 - id: LUK
   names:
     ja: ルカによる福音書
     en: Luke
   category: gospel
+  aliases:
+  - ルカ伝
 - id: JHN
   names:
     ja: ヨハネによる福音書
     en: John
   category: gospel
+  aliases:
+  - ヨハネ伝
 - id: ACT
   names:
     ja: 使徒言行録
     en: Acts
   category: history
+  aliases:
+  - 使徒行伝
 - id: ROM
   names:
     ja: ローマの信徒への手紙
@@ -291,21 +308,29 @@ works:
     ja: ヘブライ人への手紙
     en: Hebrews
   category: epistle
+  aliases:
+  - ヘブル人への手紙
 - id: JAS
   names:
     ja: ヤコブの手紙
     en: James
   category: epistle
+  aliases:
+  - ヤコブ書
 - id: 1PE
   names:
     ja: ペトロの手紙一
     en: 1 Peter
   category: epistle
+  aliases:
+  - ペテロの手紙一
 - id: 2PE
   names:
     ja: ペトロの手紙二
     en: 2 Peter
   category: epistle
+  aliases:
+  - ペテロの手紙二
 - id: 1JN
   names:
     ja: ヨハネの手紙一
@@ -336,6 +361,8 @@ works:
     ja: トビト記
     en: Tobit
   category: history
+  aliases:
+  - トビア書
 - id: JDT
   names:
     ja: ユディト記
@@ -383,7 +410,7 @@ works:
   names:
     ja: マカバイ記四
     en: 4 Maccabees
-  category: other
+  category: history
 - id: 1ES
   names:
     ja: エズラ記（ギリシア語）
@@ -434,16 +461,18 @@ works:
     ja: エノク書
     en: 1 Enoch
   category: apocalypse
+  aliases:
+  - エチオピア語エノク書
 - id: JUB
   names:
     ja: ヨベル書
     en: Jubilees
-  category: other
+  category: history
 - id: 4BA
   names:
     ja: バルク書四
     en: 4 Baruch
-  category: other
+  category: apocalypse
 - id: 1MQ
   names:
     ja: メカビャン一
@@ -458,7 +487,7 @@ works:
   names:
     ja: メカビャン三
     en: 3 Meqabyan
-  category: other
+  category: history
 - id: JOSIPPON
   names:
     ja: ヨシポン

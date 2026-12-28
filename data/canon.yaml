@@ -2313,7 +2313,7 @@ entries:
   work_id: EST_ADD
   section: 旧約聖書
   status: deuterocanonical
-  label_in_tradition: アナギグノスコメナ
+  label_in_tradition: アナギグノスコメナ（追加部分）
   counts_toward_total: false
   unit_count: 1
   note: エステル記本文内に置かれる。
@@ -2323,7 +2323,7 @@ entries:
   work_id: PS151
   section: 旧約聖書
   status: deuterocanonical
-  label_in_tradition: アナギグノスコメナ
+  label_in_tradition: アナギグノスコメナ（追加部分）
   counts_toward_total: false
   unit_count: 1
   note: 詩篇の一部として置かれることが多く、独立した書としては数えない。
@@ -2343,7 +2343,7 @@ entries:
   work_id: AZR
   section: 旧約聖書
   status: deuterocanonical
-  label_in_tradition: アナギグノスコメナ
+  label_in_tradition: アナギグノスコメナ（追加部分）
   counts_toward_total: false
   unit_count: 1
   note: ダニエル書本文内に置かれる。
@@ -2353,7 +2353,7 @@ entries:
   work_id: SUS
   section: 旧約聖書
   status: deuterocanonical
-  label_in_tradition: アナギグノスコメナ
+  label_in_tradition: アナギグノスコメナ（追加部分）
   counts_toward_total: false
   unit_count: 1
   note: ダニエル書本文内に置かれる。
@@ -2363,7 +2363,7 @@ entries:
   work_id: BEL
   section: 旧約聖書
   status: deuterocanonical
-  label_in_tradition: アナギグノスコメナ
+  label_in_tradition: アナギグノスコメナ（追加部分）
   counts_toward_total: false
   unit_count: 1
   note: ダニエル書本文内に置かれる。
@@ -3054,6 +3054,7 @@ entries:
   counts_toward_total: false
   unit_count: 1
   unit: bar
+  note: 三十九箇条の外典リストではエレミヤの手紙はバルク書に含まれる形のため、独立したエントリは置いていない。
 - tradition_id: anglican
   order: 48
   work_id: AZR

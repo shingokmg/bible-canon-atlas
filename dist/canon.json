@@ -150,7 +150,10 @@
         "ja": "詩篇",
         "en": "Psalms"
       },
-      "category": "poetry-wisdom"
+      "category": "poetry-wisdom",
+      "aliases": [
+        "詩編"
+      ]
     },
     {
       "id": "PRO",
@@ -168,7 +171,8 @@
       },
       "category": "poetry-wisdom",
       "aliases": [
-        "伝道の書"
+        "伝道の書",
+        "コヘレトの言葉"
       ]
     },
     {
@@ -177,7 +181,10 @@
         "ja": "雅歌",
         "en": "Song of Songs"
       },
-      "category": "poetry-wisdom"
+      "category": "poetry-wisdom",
+      "aliases": [
+        "ソロモンの歌"
+      ]
     },
     {
       "id": "ISA",
@@ -201,7 +208,10 @@
         "ja": "哀歌",
         "en": "Lamentations"
       },
-      "category": "prophets"
+      "category": "prophets",
+      "aliases": [
+        "エレミヤの哀歌"
+      ]
     },
     {
       "id": "EZK",
@@ -321,7 +331,10 @@
         "ja": "マタイによる福音書",
         "en": "Matthew"
       },
-      "category": "gospel"
+      "category": "gospel",
+      "aliases": [
+        "マタイ伝"
+      ]
     },
     {
       "id": "MRK",
@@ -329,7 +342,10 @@
         "ja": "マルコによる福音書",
         "en": "Mark"
       },
-      "category": "gospel"
+      "category": "gospel",
+      "aliases": [
+        "マルコ伝"
+      ]
     },
     {
       "id": "LUK",
@@ -337,7 +353,10 @@
         "ja": "ルカによる福音書",
         "en": "Luke"
       },
-      "category": "gospel"
+      "category": "gospel",
+      "aliases": [
+        "ルカ伝"
+      ]
     },
     {
       "id": "JHN",
@@ -345,7 +364,10 @@
         "ja": "ヨハネによる福音書",
         "en": "John"
       },
-      "category": "gospel"
+      "category": "gospel",
+      "aliases": [
+        "ヨハネ伝"
+      ]
     },
     {
       "id": "ACT",
@@ -353,7 +375,10 @@
         "ja": "使徒言行録",
         "en": "Acts"
       },
-      "category": "history"
+      "category": "history",
+      "aliases": [
+        "使徒行伝"
+      ]
     },
     {
       "id": "ROM",
@@ -465,7 +490,10 @@
         "ja": "ヘブライ人への手紙",
         "en": "Hebrews"
       },
-      "category": "epistle"
+      "category": "epistle",
+      "aliases": [
+        "ヘブル人への手紙"
+      ]
     },
     {
       "id": "JAS",
@@ -473,7 +501,10 @@
         "ja": "ヤコブの手紙",
         "en": "James"
       },
-      "category": "epistle"
+      "category": "epistle",
+      "aliases": [
+        "ヤコブ書"
+      ]
     },
     {
       "id": "1PE",
@@ -481,7 +512,10 @@
         "ja": "ペトロの手紙一",
         "en": "1 Peter"
       },
-      "category": "epistle"
+      "category": "epistle",
+      "aliases": [
+        "ペテロの手紙一"
+      ]
     },
     {
       "id": "2PE",
@@ -489,7 +523,10 @@
         "ja": "ペトロの手紙二",
         "en": "2 Peter"
       },
-      "category": "epistle"
+      "category": "epistle",
+      "aliases": [
+        "ペテロの手紙二"
+      ]
     },
     {
       "id": "1JN",
@@ -537,7 +574,10 @@
         "ja": "トビト記",
         "en": "Tobit"
       },
-      "category": "history"
+      "category": "history",
+      "aliases": [
+        "トビア書"
+      ]
     },
     {
       "id": "JDT",
@@ -613,7 +653,7 @@
         "ja": "マカバイ記四",
         "en": "4 Maccabees"
       },
-      "category": "other"
+      "category": "history"
     },
     {
       "id": "1ES",
@@ -692,7 +732,10 @@
         "ja": "エノク書",
         "en": "1 Enoch"
       },
-      "category": "apocalypse"
+      "category": "apocalypse",
+      "aliases": [
+        "エチオピア語エノク書"
+      ]
     },
     {
       "id": "JUB",
@@ -700,7 +743,7 @@
         "ja": "ヨベル書",
         "en": "Jubilees"
       },
-      "category": "other"
+      "category": "history"
     },
     {
       "id": "4BA",
@@ -708,7 +751,7 @@
         "ja": "バルク書四",
         "en": "4 Baruch"
       },
-      "category": "other"
+      "category": "apocalypse"
     },
     {
       "id": "1MQ",
@@ -732,7 +775,7 @@
         "ja": "メカビャン三",
         "en": "3 Meqabyan"
       },
-      "category": "other"
+      "category": "history"
     },
     {
       "id": "JOSIPPON",
@@ -899,7 +942,7 @@
         "en": "Syriac Peshitta"
       },
       "declared_count": 61,
-      "counting_note": "伝統的なペシッタは旧約39書と新約22書の計61書。新約にはペトロの手紙二、ヨハネの手紙二・三、 ユダの手紙、ヨハネの黙示録が含まれず、これらは後に別のシリア語訳で補われた。 旧約については、第2正典にあたる書物がシリア語写本・版に伝わるものの、 正典としての位置づけは教会・版により一様でないため、本データでは disputed として総数に含めない。 書物の並びも版により異なる。",
+      "counting_note": "伝統的なペシッタは旧約39書と新約22書の計61書。新約にはペトロの手紙二、ヨハネの手紙二・三、 ユダの手紙、ヨハネの黙示録が含まれず、これらは後に別のシリア語訳で補われた。 旧約については、第2正典にあたる書物がシリア語写本・版に伝わるものの、 正典としての位置づけは教会・版により一様でないため、本データでは disputed として総数に含めない。 disputed 17書の選定は特定の版の書目そのものではなく、本データの書物マスタにある旧約関連の 第2正典・外典相当書のうち、シリア語伝承が知られるものを記録したものである。 ライデン版（Peshitta Institute）にはエズラ記（ギリシア語）・エズラ記（ラテン語）・ ソロモンの詩篇・オーデー等も収録されるが、本データではエズラ記2書は disputed に含めておらず、 ソロモンの詩篇・オーデーは書物マスタ自体に未収録である。マカバイ記四・バルク書二は ライデン版にも収録されるが、教会における位置づけの詳細は要確認。 書物の並びは代表版を特定しておらず、便宜上の並びであり、版により異なる。",
       "sources": [
         "Sebastian P. Brock, The Bible in the Syriac Tradition (2nd ed., 2006)",
         "Peshitta Institute, The Old Testament in Syriac according to the Peshitta Version（書目構成）"
@@ -912,7 +955,7 @@
         "en": "Ethiopian Orthodox Tewahedo (narrower canon)"
       },
       "declared_count": 81,
-      "counting_note": "旧約54書と新約27書の計81書とする数え方。箴言を二部に分けて2書と数え、エノク書、ヨベル書、 メカビャン三書などを含む。エレミヤ関連文書やメカビャンの数え方には異説があり、 本データは公称総数81に一致する代表的な整理を採用し、異説がある箇所に注記を付けた。",
+      "counting_note": "旧約54書と新約27書の計81書とする数え方。箴言を二部に分けて2書と数え、エノク書、ヨベル書、 メカビャン三書などを含む。ただし採用した整理（メカビャンを3書と数えること、 哀歌・エレミヤの手紙・バルク書四をまとめて数えること、シラ書を旧約末尾に置くこと）の 出典箇所は特定できていない（要確認）。Cowleyの狭義の整理ではメカビャン二・三を 合わせて数える形も知られており、シラ書を知恵文学のまとまりに置く整理もある。 本データは公称総数81に一致する一つの整理として記録し、異説がある箇所に注記を付けた。",
       "sources": [
         "R. W. Cowley, 'The Biblical Canon of the Ethiopian Orthodox Church Today,' Ostkirchliche Studien 23 (1974)",
         "G. A. Mikre-Sellassie, 'The Bible and Its Canon in the Ethiopian Orthodox Church,' The Bible Translator 44 (1993)"
@@ -3758,7 +3801,7 @@
       "work_id": "EST_ADD",
       "section": "旧約聖書",
       "status": "deuterocanonical",
-      "label_in_tradition": "アナギグノスコメナ",
+      "label_in_tradition": "アナギグノスコメナ（追加部分）",
       "counts_toward_total": false,
       "unit_count": 1,
       "note": "エステル記本文内に置かれる。",
@@ -3770,7 +3813,7 @@
       "work_id": "PS151",
       "section": "旧約聖書",
       "status": "deuterocanonical",
-      "label_in_tradition": "アナギグノスコメナ",
+      "label_in_tradition": "アナギグノスコメナ（追加部分）",
       "counts_toward_total": false,
       "unit_count": 1,
       "note": "詩篇の一部として置かれることが多く、独立した書としては数えない。",
@@ -3794,7 +3837,7 @@
       "work_id": "AZR",
       "section": "旧約聖書",
       "status": "deuterocanonical",
-      "label_in_tradition": "アナギグノスコメナ",
+      "label_in_tradition": "アナギグノスコメナ（追加部分）",
       "counts_toward_total": false,
       "unit_count": 1,
       "note": "ダニエル書本文内に置かれる。",
@@ -3806,7 +3849,7 @@
       "work_id": "SUS",
       "section": "旧約聖書",
       "status": "deuterocanonical",
-      "label_in_tradition": "アナギグノスコメナ",
+      "label_in_tradition": "アナギグノスコメナ（追加部分）",
       "counts_toward_total": false,
       "unit_count": 1,
       "note": "ダニエル書本文内に置かれる。",
@@ -3818,7 +3861,7 @@
       "work_id": "BEL",
       "section": "旧約聖書",
       "status": "deuterocanonical",
-      "label_in_tradition": "アナギグノスコメナ",
+      "label_in_tradition": "アナギグノスコメナ（追加部分）",
       "counts_toward_total": false,
       "unit_count": 1,
       "note": "ダニエル書本文内に置かれる。",
@@ -4660,7 +4703,8 @@
       "label_in_tradition": "外典（朗読用）",
       "counts_toward_total": false,
       "unit_count": 1,
-      "unit": "bar"
+      "unit": "bar",
+      "note": "三十九箇条の外典リストではエレミヤの手紙はバルク書に含まれる形のため、独立したエントリは置いていない。"
     },
     {
       "tradition_id": "anglican",
