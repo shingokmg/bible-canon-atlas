@@ -1,0 +1,511 @@
+works:
+- id: GEN
+  names:
+    ja: 創世記
+    en: Genesis
+  category: torah
+- id: EXO
+  names:
+    ja: 出エジプト記
+    en: Exodus
+  category: torah
+- id: LEV
+  names:
+    ja: レビ記
+    en: Leviticus
+  category: torah
+- id: NUM
+  names:
+    ja: 民数記
+    en: Numbers
+  category: torah
+- id: DEU
+  names:
+    ja: 申命記
+    en: Deuteronomy
+  category: torah
+- id: JOS
+  names:
+    ja: ヨシュア記
+    en: Joshua
+  category: history
+- id: JDG
+  names:
+    ja: 士師記
+    en: Judges
+  category: history
+- id: RUT
+  names:
+    ja: ルツ記
+    en: Ruth
+  category: history
+- id: 1SA
+  names:
+    ja: サムエル記上
+    en: 1 Samuel
+  category: history
+- id: 2SA
+  names:
+    ja: サムエル記下
+    en: 2 Samuel
+  category: history
+- id: 1KI
+  names:
+    ja: 列王記上
+    en: 1 Kings
+  category: history
+- id: 2KI
+  names:
+    ja: 列王記下
+    en: 2 Kings
+  category: history
+- id: 1CH
+  names:
+    ja: 歴代誌上
+    en: 1 Chronicles
+  category: history
+- id: 2CH
+  names:
+    ja: 歴代誌下
+    en: 2 Chronicles
+  category: history
+- id: EZR
+  names:
+    ja: エズラ記
+    en: Ezra
+  category: history
+- id: NEH
+  names:
+    ja: ネヘミヤ記
+    en: Nehemiah
+  category: history
+- id: EST
+  names:
+    ja: エステル記
+    en: Esther
+  category: history
+- id: JOB
+  names:
+    ja: ヨブ記
+    en: Job
+  category: poetry-wisdom
+- id: PSA
+  names:
+    ja: 詩篇
+    en: Psalms
+  category: poetry-wisdom
+- id: PRO
+  names:
+    ja: 箴言
+    en: Proverbs
+  category: poetry-wisdom
+- id: ECC
+  names:
+    ja: コヘレトの書
+    en: Ecclesiastes
+  category: poetry-wisdom
+  aliases:
+  - 伝道の書
+- id: SNG
+  names:
+    ja: 雅歌
+    en: Song of Songs
+  category: poetry-wisdom
+- id: ISA
+  names:
+    ja: イザヤ書
+    en: Isaiah
+  category: prophets
+- id: JER
+  names:
+    ja: エレミヤ書
+    en: Jeremiah
+  category: prophets
+- id: LAM
+  names:
+    ja: 哀歌
+    en: Lamentations
+  category: prophets
+- id: EZK
+  names:
+    ja: エゼキエル書
+    en: Ezekiel
+  category: prophets
+- id: DAN
+  names:
+    ja: ダニエル書
+    en: Daniel
+  category: prophets
+- id: HOS
+  names:
+    ja: ホセア書
+    en: Hosea
+  category: prophets
+- id: JOL
+  names:
+    ja: ヨエル書
+    en: Joel
+  category: prophets
+- id: AMO
+  names:
+    ja: アモス書
+    en: Amos
+  category: prophets
+- id: OBA
+  names:
+    ja: オバデヤ書
+    en: Obadiah
+  category: prophets
+- id: JON
+  names:
+    ja: ヨナ書
+    en: Jonah
+  category: prophets
+- id: MIC
+  names:
+    ja: ミカ書
+    en: Micah
+  category: prophets
+- id: NAM
+  names:
+    ja: ナホム書
+    en: Nahum
+  category: prophets
+- id: HAB
+  names:
+    ja: ハバクク書
+    en: Habakkuk
+  category: prophets
+- id: ZEP
+  names:
+    ja: ゼファニヤ書
+    en: Zephaniah
+  category: prophets
+- id: HAG
+  names:
+    ja: ハガイ書
+    en: Haggai
+  category: prophets
+- id: ZEC
+  names:
+    ja: ゼカリヤ書
+    en: Zechariah
+  category: prophets
+- id: MAL
+  names:
+    ja: マラキ書
+    en: Malachi
+  category: prophets
+- id: MAT
+  names:
+    ja: マタイによる福音書
+    en: Matthew
+  category: gospel
+- id: MRK
+  names:
+    ja: マルコによる福音書
+    en: Mark
+  category: gospel
+- id: LUK
+  names:
+    ja: ルカによる福音書
+    en: Luke
+  category: gospel
+- id: JHN
+  names:
+    ja: ヨハネによる福音書
+    en: John
+  category: gospel
+- id: ACT
+  names:
+    ja: 使徒言行録
+    en: Acts
+  category: history
+- id: ROM
+  names:
+    ja: ローマの信徒への手紙
+    en: Romans
+  category: epistle
+- id: 1CO
+  names:
+    ja: コリントの信徒への手紙一
+    en: 1 Corinthians
+  category: epistle
+- id: 2CO
+  names:
+    ja: コリントの信徒への手紙二
+    en: 2 Corinthians
+  category: epistle
+- id: GAL
+  names:
+    ja: ガラテヤの信徒への手紙
+    en: Galatians
+  category: epistle
+- id: EPH
+  names:
+    ja: エフェソの信徒への手紙
+    en: Ephesians
+  category: epistle
+- id: PHP
+  names:
+    ja: フィリピの信徒への手紙
+    en: Philippians
+  category: epistle
+- id: COL
+  names:
+    ja: コロサイの信徒への手紙
+    en: Colossians
+  category: epistle
+- id: 1TH
+  names:
+    ja: テサロニケの信徒への手紙一
+    en: 1 Thessalonians
+  category: epistle
+- id: 2TH
+  names:
+    ja: テサロニケの信徒への手紙二
+    en: 2 Thessalonians
+  category: epistle
+- id: 1TI
+  names:
+    ja: テモテへの手紙一
+    en: 1 Timothy
+  category: epistle
+- id: 2TI
+  names:
+    ja: テモテへの手紙二
+    en: 2 Timothy
+  category: epistle
+- id: TIT
+  names:
+    ja: テトスへの手紙
+    en: Titus
+  category: epistle
+- id: PHM
+  names:
+    ja: フィレモンへの手紙
+    en: Philemon
+  category: epistle
+- id: HEB
+  names:
+    ja: ヘブライ人への手紙
+    en: Hebrews
+  category: epistle
+- id: JAS
+  names:
+    ja: ヤコブの手紙
+    en: James
+  category: epistle
+- id: 1PE
+  names:
+    ja: ペトロの手紙一
+    en: 1 Peter
+  category: epistle
+- id: 2PE
+  names:
+    ja: ペトロの手紙二
+    en: 2 Peter
+  category: epistle
+- id: 1JN
+  names:
+    ja: ヨハネの手紙一
+    en: 1 John
+  category: epistle
+- id: 2JN
+  names:
+    ja: ヨハネの手紙二
+    en: 2 John
+  category: epistle
+- id: 3JN
+  names:
+    ja: ヨハネの手紙三
+    en: 3 John
+  category: epistle
+- id: JUD
+  names:
+    ja: ユダの手紙
+    en: Jude
+  category: epistle
+- id: REV
+  names:
+    ja: ヨハネの黙示録
+    en: Revelation
+  category: apocalypse
+- id: TOB
+  names:
+    ja: トビト記
+    en: Tobit
+  category: history
+- id: JDT
+  names:
+    ja: ユディト記
+    en: Judith
+  category: history
+- id: WIS
+  names:
+    ja: 知恵の書
+    en: Wisdom of Solomon
+  category: poetry-wisdom
+- id: SIR
+  names:
+    ja: シラ書
+    en: Sirach
+  category: poetry-wisdom
+  aliases:
+  - 集会の書
+  - Ecclesiasticus
+- id: BAR
+  names:
+    ja: バルク書
+    en: Baruch
+  category: prophets
+- id: LJE
+  names:
+    ja: エレミヤの手紙
+    en: Letter of Jeremiah
+  category: prophets
+- id: 1MA
+  names:
+    ja: マカバイ記一
+    en: 1 Maccabees
+  category: history
+- id: 2MA
+  names:
+    ja: マカバイ記二
+    en: 2 Maccabees
+  category: history
+- id: 3MA
+  names:
+    ja: マカバイ記三
+    en: 3 Maccabees
+  category: history
+- id: 4MA
+  names:
+    ja: マカバイ記四
+    en: 4 Maccabees
+  category: other
+- id: 1ES
+  names:
+    ja: エズラ記（ギリシア語）
+    en: 1 Esdras
+  category: history
+  aliases:
+  - 3 Esdras（ラテン語伝統）
+- id: 2ES
+  names:
+    ja: エズラ記（ラテン語）
+    en: 2 Esdras
+  category: apocalypse
+  aliases:
+  - 4 Ezra
+  - エズラ黙示録（3-14章）
+- id: MAN
+  names:
+    ja: マナセの祈り
+    en: Prayer of Manasseh
+  category: poetry-wisdom
+- id: PS151
+  names:
+    ja: 詩篇151篇
+    en: Psalm 151
+  category: poetry-wisdom
+- id: EST_ADD
+  names:
+    ja: エステル記ギリシア語追加部分
+    en: Greek Additions to Esther
+  category: history
+- id: SUS
+  names:
+    ja: スザンナ
+    en: Susanna
+  category: history
+- id: BEL
+  names:
+    ja: ベルと竜
+    en: Bel and the Dragon
+  category: history
+- id: AZR
+  names:
+    ja: アザルヤの祈りと三人の若者の賛歌
+    en: Prayer of Azariah and Song of the Three
+  category: poetry-wisdom
+- id: 1EN
+  names:
+    ja: エノク書
+    en: 1 Enoch
+  category: apocalypse
+- id: JUB
+  names:
+    ja: ヨベル書
+    en: Jubilees
+  category: other
+- id: 4BA
+  names:
+    ja: バルク書四
+    en: 4 Baruch
+  category: other
+- id: 1MQ
+  names:
+    ja: メカビャン一
+    en: 1 Meqabyan
+  category: history
+- id: 2MQ
+  names:
+    ja: メカビャン二
+    en: 2 Meqabyan
+  category: history
+- id: 3MQ
+  names:
+    ja: メカビャン三
+    en: 3 Meqabyan
+  category: other
+- id: JOSIPPON
+  names:
+    ja: ヨシポン
+    en: Josippon
+  category: history
+- id: 2BA
+  names:
+    ja: バルク書二
+    en: 2 Baruch
+  category: apocalypse
+- id: SIN1
+  names:
+    ja: シノドス一（セラータ・ツィオン）
+    en: Sinodos 1
+  category: church-order
+- id: SIN2
+  names:
+    ja: シノドス二（テエザズ）
+    en: Sinodos 2
+  category: church-order
+- id: SIN3
+  names:
+    ja: シノドス三（ゲッセウ）
+    en: Sinodos 3
+  category: church-order
+- id: SIN4
+  names:
+    ja: シノドス四（アブテリス）
+    en: Sinodos 4
+  category: church-order
+- id: COV1
+  names:
+    ja: 契約の書一
+    en: 1 Book of the Covenant
+  category: church-order
+- id: COV2
+  names:
+    ja: 契約の書二
+    en: 2 Book of the Covenant
+  category: church-order
+- id: CLEM_ETH
+  names:
+    ja: エチオピア語クレメンス
+    en: Ethiopic Clement
+  category: church-order
+- id: DID_ETH
+  names:
+    ja: エチオピア語ディダスカリア
+    en: Ethiopic Didascalia
+  category: church-order

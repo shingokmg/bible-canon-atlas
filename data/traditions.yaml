@@ -1,0 +1,91 @@
+traditions:
+  - id: tanakh
+    names: {ja: タナハ（ユダヤ教）, en: Tanakh (Judaism)}
+    declared_count: 24
+    counting_note: >-
+      トーラー5書、預言者8書、諸書11書の計24書。サムエル記・列王記・歴代誌・エズラ記とネヘミヤ記を
+      それぞれ1書、十二小預言書を1書と数えるため、内容がほぼ重なるプロテスタント旧約39書と数が異なる。
+      諸書の並びは伝統・版により異なる場合がある。
+    sources:
+      - "バビロニア・タルムード「ババ・バトラ」14b（書物の順序に関する伝承）"
+      - "Jewish Publication Society, Tanakh: The Holy Scriptures（書目構成）"
+  - id: samaritan
+    names: {ja: サマリア人, en: Samaritan}
+    declared_count: 5
+    counting_note: モーセ五書のみを聖典とする。
+    sources:
+      - "サマリア五書に関する学術的記述（例：Emanuel Tov, Textual Criticism of the Hebrew Bible）"
+  - id: protestant
+    names: {ja: プロテスタント, en: Protestant}
+    declared_count: 66
+    counting_note: >-
+      旧約39書と新約27書の計66書。第2正典にあたる書物は「外典」として正典の数に含めない。
+      外典を印刷するかどうか、どこに置くかは版・教派により異なるため、本データでは
+      ルター訳以来の「旧約と新約の間に置く」形を代表例として記録する。
+    sources:
+      - "ウェストミンスター信仰告白 第1章（正典書目）"
+      - "マルティン・ルター訳聖書における外典の配置に関する学術的記述"
+  - id: catholic
+    names: {ja: カトリック, en: Roman Catholic}
+    declared_count: 73
+    counting_note: >-
+      旧約46書と新約27書の計73書。トビト記、ユディト記、知恵の書、シラ書、バルク書、
+      マカバイ記一・二の7書と、エステル記・ダニエル書のギリシア語追加部分を第2正典とする。
+      エレミヤの手紙はバルク書第6章として置かれ、独立した書としては数えない。
+    sources:
+      - "トリエント公会議 第4会期（1546年）正典に関する教令"
+      - "カトリック教会のカテキズム 120（正典書目）"
+  - id: eastern-orthodox
+    names: {ja: 東方正教会, en: Eastern Orthodox}
+    declared_count: 76
+    counting_note: >-
+      代表的な数え方として旧約49書と新約27書の計76書を採用する。カトリックの第2正典に加え、
+      エズラ記（ギリシア語）、マカバイ記三を含み、エレミヤの手紙を独立した書として数える。
+      ただし全教会を拘束する単一の書目定義はなく、マカバイ記四（ギリシア語聖書の付録）、
+      エズラ記（ラテン語）（スラヴ語聖書の付録）、マナセの祈りの数え方は教会・版により異なる。
+      本データではこれらを appendix / disputed として総数に含めない。
+    sources:
+      - "エルサレム教会会議（1672年）の信仰告白（ドシテオス信仰告白）"
+      - "Eugen J. Pentiuc, The Old Testament in Eastern Orthodox Tradition (2014)"
+  - id: ethiopian-narrow
+    names: {ja: エチオピア正教会（狭義）, en: Ethiopian Orthodox Tewahedo (narrower canon)}
+    declared_count: 81
+    counting_note: >-
+      旧約54書と新約27書の計81書とする数え方。箴言を二部に分けて2書と数え、エノク書、ヨベル書、
+      メカビャン三書などを含む。エレミヤ関連文書やメカビャンの数え方には異説があり、
+      本データは公称総数81に一致する代表的な整理を採用し、異説がある箇所に注記を付けた。
+    sources:
+      - "R. W. Cowley, 'The Biblical Canon of the Ethiopian Orthodox Church Today,' Ostkirchliche Studien 23 (1974)"
+      - "G. A. Mikre-Sellassie, 'The Bible and Its Canon in the Ethiopian Orthodox Church,' The Bible Translator 44 (1993)"
+  - id: ethiopian-broad
+    names: {ja: エチオピア正教会（広義）, en: Ethiopian Orthodox Tewahedo (broader canon)}
+    declared_count: 81
+    counting_note: >-
+      旧約46書と新約35書の計81書とする数え方。旧約ではサムエル記、列王記、エズラ記とネヘミヤ記、
+      エレミヤ関連文書、ダニエル関連文書などをまとめて数え、ヨシポンを含む。
+      新約では通常の27書に、シノドス4部、契約の書2書、エチオピア語クレメンス、
+      エチオピア語ディダスカリアの教会規程8書を加える。狭義と広義は同じ「81書」という
+      公称に至る二つの数え方であり、内容の単純な包含関係ではない。
+    sources:
+      - "R. W. Cowley, 'The Biblical Canon of the Ethiopian Orthodox Church Today,' Ostkirchliche Studien 23 (1974)"
+      - "エチオピア正教会公式サイトの書目（旧約46書・新約35書）"
+  - id: syriac-peshitta
+    names: {ja: シリア語ペシッタ, en: Syriac Peshitta}
+    declared_count: 61
+    counting_note: >-
+      伝統的なペシッタは旧約39書と新約22書の計61書。新約にはペトロの手紙二、ヨハネの手紙二・三、
+      ユダの手紙、ヨハネの黙示録が含まれず、これらは後に別のシリア語訳で補われた。
+      旧約については、第2正典にあたる書物がシリア語写本・版に伝わるものの、
+      正典としての位置づけは教会・版により一様でないため、本データでは disputed として総数に含めない。
+      書物の並びも版により異なる。
+    sources:
+      - "Sebastian P. Brock, The Bible in the Syriac Tradition (2nd ed., 2006)"
+      - "Peshitta Institute, The Old Testament in Syriac according to the Peshitta Version（書目構成）"
+  - id: anglican
+    names: {ja: 聖公会, en: Anglican}
+    declared_count: 66
+    counting_note: >-
+      正典は旧約39書と新約27書の計66書。外典は教義の根拠とはせず、生活の模範と教訓のために
+      読むものとして位置づけられる。本データでは外典を reading として総数に含めない。
+    sources:
+      - "聖公会三十九箇条 第6条（聖書の十分性と外典の位置づけ）"

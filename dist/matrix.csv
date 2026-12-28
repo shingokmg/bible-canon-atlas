@@ -1,0 +1,101 @@
+work_id,name_ja,name_en,tanakh,samaritan,protestant,catholic,eastern-orthodox,ethiopian-narrow,ethiopian-broad,syriac-peshitta,anglican
+GEN,創世記,Genesis,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+EXO,出エジプト記,Exodus,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+LEV,レビ記,Leviticus,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+NUM,民数記,Numbers,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+DEU,申命記,Deuteronomy,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+JOS,ヨシュア記,Joshua,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+JDG,士師記,Judges,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+RUT,ルツ記,Ruth,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+1SA,サムエル記上,1 Samuel,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+2SA,サムエル記下,2 Samuel,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+1KI,列王記上,1 Kings,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+2KI,列王記下,2 Kings,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+1CH,歴代誌上,1 Chronicles,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+2CH,歴代誌下,2 Chronicles,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+EZR,エズラ記,Ezra,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+NEH,ネヘミヤ記,Nehemiah,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+EST,エステル記,Esther,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+JOB,ヨブ記,Job,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+PSA,詩篇,Psalms,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+PRO,箴言,Proverbs,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+ECC,コヘレトの書,Ecclesiastes,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+SNG,雅歌,Song of Songs,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+ISA,イザヤ書,Isaiah,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+JER,エレミヤ書,Jeremiah,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+LAM,哀歌,Lamentations,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+EZK,エゼキエル書,Ezekiel,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+DAN,ダニエル書,Daniel,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+HOS,ホセア書,Hosea,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+JOL,ヨエル書,Joel,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+AMO,アモス書,Amos,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+OBA,オバデヤ書,Obadiah,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+JON,ヨナ書,Jonah,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+MIC,ミカ書,Micah,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+NAM,ナホム書,Nahum,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+HAB,ハバクク書,Habakkuk,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+ZEP,ゼファニヤ書,Zephaniah,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+HAG,ハガイ書,Haggai,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+ZEC,ゼカリヤ書,Zechariah,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+MAL,マラキ書,Malachi,canonical,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+MAT,マタイによる福音書,Matthew,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+MRK,マルコによる福音書,Mark,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+LUK,ルカによる福音書,Luke,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+JHN,ヨハネによる福音書,John,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+ACT,使徒言行録,Acts,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+ROM,ローマの信徒への手紙,Romans,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+1CO,コリントの信徒への手紙一,1 Corinthians,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+2CO,コリントの信徒への手紙二,2 Corinthians,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+GAL,ガラテヤの信徒への手紙,Galatians,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+EPH,エフェソの信徒への手紙,Ephesians,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+PHP,フィリピの信徒への手紙,Philippians,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+COL,コロサイの信徒への手紙,Colossians,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+1TH,テサロニケの信徒への手紙一,1 Thessalonians,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+2TH,テサロニケの信徒への手紙二,2 Thessalonians,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+1TI,テモテへの手紙一,1 Timothy,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+2TI,テモテへの手紙二,2 Timothy,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+TIT,テトスへの手紙,Titus,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+PHM,フィレモンへの手紙,Philemon,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+HEB,ヘブライ人への手紙,Hebrews,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+JAS,ヤコブの手紙,James,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+1PE,ペトロの手紙一,1 Peter,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+2PE,ペトロの手紙二,2 Peter,not_included,not_included,canonical,canonical,canonical,canonical,canonical,not_included,canonical
+1JN,ヨハネの手紙一,1 John,not_included,not_included,canonical,canonical,canonical,canonical,canonical,canonical,canonical
+2JN,ヨハネの手紙二,2 John,not_included,not_included,canonical,canonical,canonical,canonical,canonical,not_included,canonical
+3JN,ヨハネの手紙三,3 John,not_included,not_included,canonical,canonical,canonical,canonical,canonical,not_included,canonical
+JUD,ユダの手紙,Jude,not_included,not_included,canonical,canonical,canonical,canonical,canonical,not_included,canonical
+REV,ヨハネの黙示録,Revelation,not_included,not_included,canonical,canonical,canonical,canonical,canonical,not_included,canonical
+TOB,トビト記,Tobit,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+JDT,ユディト記,Judith,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+WIS,知恵の書,Wisdom of Solomon,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+SIR,シラ書,Sirach,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+BAR,バルク書,Baruch,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+LJE,エレミヤの手紙,Letter of Jeremiah,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,not_included
+1MA,マカバイ記一,1 Maccabees,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,not_included,not_included,disputed,reading
+2MA,マカバイ記二,2 Maccabees,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,not_included,not_included,disputed,reading
+3MA,マカバイ記三,3 Maccabees,not_included,not_included,not_included,not_included,deuterocanonical,not_included,not_included,disputed,not_included
+4MA,マカバイ記四,4 Maccabees,not_included,not_included,not_included,not_included,appendix,not_included,not_included,disputed,not_included
+1ES,エズラ記（ギリシア語）,1 Esdras,not_included,not_included,apocrypha,appendix,deuterocanonical,canonical,canonical,not_included,reading
+2ES,エズラ記（ラテン語）,2 Esdras,not_included,not_included,apocrypha,appendix,disputed,canonical,canonical,not_included,reading
+MAN,マナセの祈り,Prayer of Manasseh,not_included,not_included,apocrypha,appendix,disputed,canonical,canonical,disputed,reading
+PS151,詩篇151篇,Psalm 151,not_included,not_included,not_included,not_included,deuterocanonical,canonical,canonical,disputed,not_included
+EST_ADD,エステル記ギリシア語追加部分,Greek Additions to Esther,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+SUS,スザンナ,Susanna,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+BEL,ベルと竜,Bel and the Dragon,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+AZR,アザルヤの祈りと三人の若者の賛歌,Prayer of Azariah and Song of the Three,not_included,not_included,apocrypha,deuterocanonical,deuterocanonical,canonical,canonical,disputed,reading
+1EN,エノク書,1 Enoch,not_included,not_included,not_included,not_included,not_included,canonical,canonical,not_included,not_included
+JUB,ヨベル書,Jubilees,not_included,not_included,not_included,not_included,not_included,canonical,canonical,not_included,not_included
+4BA,バルク書四,4 Baruch,not_included,not_included,not_included,not_included,not_included,canonical,canonical,not_included,not_included
+1MQ,メカビャン一,1 Meqabyan,not_included,not_included,not_included,not_included,not_included,canonical,canonical,not_included,not_included
+2MQ,メカビャン二,2 Meqabyan,not_included,not_included,not_included,not_included,not_included,canonical,canonical,not_included,not_included
+3MQ,メカビャン三,3 Meqabyan,not_included,not_included,not_included,not_included,not_included,canonical,canonical,not_included,not_included
+JOSIPPON,ヨシポン,Josippon,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
+2BA,バルク書二,2 Baruch,not_included,not_included,not_included,not_included,not_included,not_included,not_included,disputed,not_included
+SIN1,シノドス一（セラータ・ツィオン）,Sinodos 1,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
+SIN2,シノドス二（テエザズ）,Sinodos 2,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
+SIN3,シノドス三（ゲッセウ）,Sinodos 3,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
+SIN4,シノドス四（アブテリス）,Sinodos 4,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
+COV1,契約の書一,1 Book of the Covenant,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
+COV2,契約の書二,2 Book of the Covenant,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
+CLEM_ETH,エチオピア語クレメンス,Ethiopic Clement,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
+DID_ETH,エチオピア語ディダスカリア,Ethiopic Didascalia,not_included,not_included,not_included,not_included,not_included,not_included,canonical,not_included,not_included
