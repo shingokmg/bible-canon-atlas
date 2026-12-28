@@ -44,7 +44,12 @@
 pip install pyyaml
 python3 tools/validate.py   # 検証：参照整合性、order、伝統ごとの書数照合
 python3 tools/build.py      # dist/matrix.csv と dist/canon.json を生成
+python3 tools/build_site.py # site/index.html を生成（単一ファイル、依存なし）
 ```
+
+## サイト
+
+`site/index.html` は単一ファイルの静的サイトです。伝統ごとの書数カード、書物×伝統のマトリクス（ステータスで色分け）、書名検索、「伝統で扱いが分かれる書だけ」の絞り込み、セルをクリックすると区分・並び順・数え方・出典を表示します。GitHub Pages等にそのまま置けます。
 
 ## 出典方針
 

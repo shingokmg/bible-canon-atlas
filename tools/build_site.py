@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""dist/canon.json から単一ファイルの静的サイト site/index.html を生成する。"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+data = json.loads((ROOT / "dist" / "canon.json").read_text(encoding="utf-8"))
+payload = json.dumps(data, ensure_ascii=False)
+
+html = """<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正典アトラス | Bible Canon Atlas</title>
+<meta name="description" content="伝統ごとに異なる聖書の範囲・並び・位置づけを比較するデータと可視化。">
+<style>
+:root{
+  --bg:#faf8f3; --surface:#ffffff; --ink:#1d1a16; --muted:#6f675c; --line:#e3ddd2;
+  --accent:#7a4b21; --canon:#2e6b34; --deutero:#7a9a3d; --apoc:#b07d2b;
+  --appendix:#8a7a5c; --reading:#4a7a8c; --disputed:#a34a3a; --none:#efece5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.6}
+header{padding:2.2rem 1.2rem 1rem;max-width:1200px;margin:0 auto}
+h1{font-size:1.9rem;margin:0 0 .3rem;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0;max-width:46rem}
+main{max-width:1200px;margin:0 auto;padding:0 1.2rem 3rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem;margin:1.2rem 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem}
+.card .name{font-weight:700;font-size:.95rem}
+.card .count{font-size:1.7rem;font-weight:800;color:var(--accent);line-height:1.2}
+.card .count small{font-size:.8rem;color:var(--muted);font-weight:400}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 .6rem}
+.controls input[type=search]{padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;
+  background:var(--surface);font-size:.95rem;min-width:220px}
+.controls label{font-size:.9rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 1rem;font-size:.82rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem}
+.dot{width:.7rem;height:.7rem;border-radius:3px;display:inline-block}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  max-height:75vh}
+table{border-collapse:separate;border-spacing:0;font-size:.85rem;min-width:980px;width:100%}
+th,td{padding:.32rem .45rem;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+thead th{position:sticky;top:0;background:#f3efe6;z-index:2;font-size:.8rem}
+th.work,td.work{position:sticky;left:0;background:var(--surface);text-align:left;z-index:1;
+  font-weight:600;min-width:11rem}
+thead th.work{background:#f3efe6;z-index:3}
+td.work .en{color:var(--muted);font-weight:400;font-size:.78rem;margin-left:.4rem}
+td.cell{cursor:pointer;min-width:4.6rem}
+td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.st-canonical{background:#dcead9}.st-deuterocanonical{background:#e7efcf}
+.st-apocrypha{background:#f3e3c2}.st-appendix{background:#e9e2d2}
+.st-reading{background:#d7e6ec}.st-disputed{background:#f2d7d0}
+.st-none{background:var(--none);color:#b9b0a0}
+#detail{margin-top:1rem;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:1rem 1.1rem;display:none}
+#detail h2{font-size:1.05rem;margin:0 0 .4rem}
+#detail p{margin:.25rem 0;color:var(--ink)}
+#detail .muted{color:var(--muted);font-size:.88rem}
+footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted);font-size:.88rem}
+@media (max-width:640px){h1{font-size:1.45rem}.card .count{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>正典アトラス</h1>
+  <p class="sub">伝統ごとに異なる「聖書」の範囲・並び・位置づけを比較するデータと可視化。
+  同じ書が、ある伝統では正典、別の伝統では外典になる。その食い違い自体を並べて保持します。本文は扱いません。</p>
+</header>
+<main>
+  <section class="cards" id="cards" aria-label="伝統ごとの書数"></section>
+  <div class="controls">
+    <input type="search" id="q" placeholder="書名で絞り込み（例：エノク、Tobit）" aria-label="書名で絞り込み">
+    <label><input type="checkbox" id="diffOnly"> 伝統で扱いが分かれる書だけ</label>
+    <span id="shown" style="color:var(--muted);font-size:.88rem"></span>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="tablewrap"><table id="matrix" aria-label="正典マトリクス"></table></div>
+  <section id="detail" aria-live="polite"></section>
+</main>
+<footer>
+  <p>データ：CC0／コード：MIT。判定の出典と未確定部分はリポジトリのREADMEとデータ内注記に明記しています。
+  「正しい正典」を決めるものではなく、伝統ごとの主張を並べたものです。</p>
+</footer>
+<script>
+const DATA = __PAYLOAD__;
+const STATUS = {
+  canonical:{ja:"正典",color:"#2e6b34"},
+  deuterocanonical:{ja:"第2正典",color:"#7a9a3d"},
+  apocrypha:{ja:"外典",color:"#b07d2b"},
+  appendix:{ja:"付録",color:"#8a7a5c"},
+  reading:{ja:"朗読用",color:"#4a7a8c"},
+  disputed:{ja:"係争・版により異なる",color:"#a34a3a"},
+  none:{ja:"含まれない",color:"#d8d2c4"}
+};
+const byKey = {};
+for(const e of DATA.entries) byKey[e.tradition_id+"|"+e.work_id]=e;
+
+// 伝統カード
+document.getElementById("cards").innerHTML = DATA.traditions.map(t=>{
+  const n = DATA.entries.filter(e=>e.tradition_id===t.id && e.counts_toward_total)
+    .reduce((s,e)=>s+(e.unit_count||0),0);
+  return `<div class="card"><div class="name">${t.names.ja}</div>
+    <div class="count">${n}<small> 書</small></div>
+    <div style="color:var(--muted);font-size:.8rem">${t.names.en}</div></div>`;
+}).join("");
+
+// 凡例
+document.getElementById("legend").innerHTML = Object.entries(STATUS).map(([k,v])=>
+  `<span class="chip"><span class="dot" style="background:${v.color}"></span>${v.ja}</span>`).join("");
+
+const table = document.getElementById("matrix");
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const diffOnly = document.getElementById("diffOnly").checked;
+  let works = DATA.works.filter(w=>{
+    if(q && !(w.names.ja.includes(q) || w.names.en.toLowerCase().includes(q) || w.id.toLowerCase().includes(q))) return false;
+    if(diffOnly){
+      const sts = new Set(DATA.traditions.map(t=>{
+        const e=byKey[t.id+"|"+w.id]; return e?e.status:"none";
+      }));
+      if(sts.size<2) return false;
+    }
+    return true;
+  });
+  document.getElementById("shown").textContent = works.length+" / "+DATA.works.length+" 書を表示";
+  let h = "<thead><tr><th class='work'>書物</th>"+
+    DATA.traditions.map(t=>`<th>${t.names.ja.replace(/（.*）/,"")}</th>`).join("")+"</tr></thead><tbody>";
+  for(const w of works){
+    h += `<tr><td class="work">${w.names.ja}<span class="en">${w.names.en}</span></td>`;
+    for(const t of DATA.traditions){
+      const e = byKey[t.id+"|"+w.id];
+      if(!e){ h += `<td class="cell st-none" data-t="${t.id}" data-w="${w.id}">—</td>`; }
+      else{
+        const label = e.label_in_tradition || STATUS[e.status].ja;
+        h += `<td class="cell st-${e.status}" data-t="${t.id}" data-w="${w.id}" title="${t.names.ja}：${label}">${label}</td>`;
+      }
+    }
+    h += "</tr>";
+  }
+  table.innerHTML = h+"</tbody>";
+  table.querySelectorAll("td.cell").forEach(td=>{
+    td.addEventListener("click",()=>showDetail(td.dataset.t, td.dataset.w));
+  });
+}
+function showDetail(tid, wid){
+  const t = DATA.traditions.find(x=>x.id===tid);
+  const w = DATA.works.find(x=>x.id===wid);
+  const e = byKey[tid+"|"+wid];
+  const box = document.getElementById("detail");
+  let body;
+  if(!e){
+    body = `<p>${t.names.ja}には含まれていません。</p>`;
+  }else{
+    body = `<p>位置づけ：<strong>${e.label_in_tradition||STATUS[e.status].ja}</strong>
+      （ステータス：${STATUS[e.status].ja}）</p>
+      <p class="muted">区分：${e.section||"—"}／並び順：${e.order}／数え方：${e.counts_toward_total?("総数に含む（"+(e.unit_count||0)+"書）"):"総数に含まない"}</p>`
+      + (e.note?`<p>${e.note}</p>`:"");
+  }
+  box.innerHTML = `<h2>${w.names.ja}（${w.names.en}）× ${t.names.ja}</h2>${body}
+    <p class="muted">伝統の数え方：${t.counting_note||""}</p>
+    <p class="muted">出典：${(t.sources||[]).join("／")}</p>`;
+  box.style.display="block";
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("diffOnly").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
+"""
+
+out = ROOT / "site" / "index.html"
+out.parent.mkdir(exist_ok=True)
+out.write_text(html.replace("__PAYLOAD__", payload), encoding="utf-8")
+print(f"wrote {out} ({out.stat().st_size} bytes)")
