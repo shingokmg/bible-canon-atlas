@@ -18,33 +18,49 @@ SHORT = {"扱いは版・教会により異なる":"議論","外典（朗読用�
 by_key = {(e["tradition_id"], e["work_id"]): e for e in data["entries"]}
 
 cards_html = "".join(
-  f'<div class="card"><div class="name">{t["names"]["ja"]}</div>'
-  f'<div class="count">{t["declared_count"]}<small> 書</small></div>'
-  f'<div style="color:var(--muted);font-size:.8rem">{t["names"]["en"]}'
-  f'（収録エントリ {sum(1 for e in data["entries"] if e["tradition_id"]==t["id"])}）</div></div>'
+  f'<button type="button" class="card" data-trad="{t["id"]}" '
+  f'aria-label="{t["names"]["ja"]}の列をハイライトして内訳を表示">'
+  f'<span class="name">{t["names"]["ja"]}</span>'
+  f'<span class="count">{t["declared_count"]}<small> 書</small></span>'
+  f'<span class="card-sub">{t["names"]["en"]}'
+  f'（収録エントリ {sum(1 for e in data["entries"] if e["tradition_id"]==t["id"])}）</span></button>'
   for t in data["traditions"])
 legend_html = "".join(
-  f'<span class="chip"><span class="dot" style="background:{STATUS_COLOR[k]}"></span>{v}</span>'
+  f'<button type="button" class="chip legend-chip" data-status="{k}" aria-pressed="false" '
+  f'title="「{v}」を含む書だけに絞り込む">'
+  f'<span class="dot" style="background:{STATUS_COLOR[k]}"></span>{v}</button>'
   for k, v in STATUS_JA.items())
 import re as _re
 SHORT_TRAD = {"tanakh":"タナハ","samaritan":"サマリア人","protestant":"プロテスタント",
   "catholic":"カトリック","eastern-orthodox":"東方正教会",
   "ethiopian-narrow":"エチオピア（狭義）","ethiopian-broad":"エチオピア（広義）",
   "syriac-peshitta":"シリア語ペシッタ","anglican":"聖公会"}
+# 区分は書物マスタの並びに基づく：0-38 旧約共通39書 / 39-65 新約27書 /
+# 66-91 第2正典・外典・追加書26書 / 92-99 エチオピア教会規程書8書
+GROUPS = [("ot", "旧約（共通39書）", 0, 39), ("nt", "新約（27書）", 39, 66),
+          ("extra", "第2正典・外典・追加書（26書）", 66, 92),
+          ("ethiopian", "エチオピア教会規程書（8書）", 92, 100)]
+WORK_GROUP = {}
+for _gid, _gname, _a, _b in GROUPS:
+    for _w in data["works"][_a:_b]:
+        WORK_GROUP[_w["id"]] = _gid
 head = "<thead><tr><th class='work' scope='col'>書物</th>" + "".join(
-  f'<th scope="col">{SHORT_TRAD.get(t["id"], t["names"]["ja"])}</th>' for t in data["traditions"]) + "</tr></thead>"
+  f'<th scope="col" data-col="{i}">{SHORT_TRAD.get(t["id"], t["names"]["ja"])}</th>'
+  for i, t in enumerate(data["traditions"])) + "</tr></thead>"
 rows = []
-for w in data["works"]:
-    cells = [f'<th class="work" scope="row">{w["names"]["ja"]}<span class="en">{w["names"]["en"]}</span></th>']
-    for t in data["traditions"]:
-        e = by_key.get((t["id"], w["id"]))
-        if not e:
-            cells.append(f'<td class="cell st-none" tabindex="0" role="button" aria-label="{w["names"]["ja"]}、{t["names"]["ja"]}には含まれない" data-t="{t["id"]}" data-w="{w["id"]}">—</td>')
-        else:
-            label = e.get("label_in_tradition") or STATUS_JA[e["status"]]
-            cells.append(f'<td class="cell st-{e["status"]}" tabindex="0" role="button" aria-label="{w["names"]["ja"]}、{t["names"]["ja"]}では{label}" data-t="{t["id"]}" data-w="{w["id"]}" '
-                         f'title="{t["names"]["ja"]}：{label}">{SHORT.get(label,label)}</td>')
-    rows.append(f'<tr id="row-{w["id"]}">' + "".join(cells) + "</tr>")
+for _gid, _gname, _a, _b in GROUPS:
+    rows.append(f'<tr class="group-row" data-group="{_gid}"><th colspan="{len(data["traditions"])+1}">{_gname}</th></tr>')
+    for w in data["works"][_a:_b]:
+        cells = [f'<th class="work" scope="row">{w["names"]["ja"]}<span class="en">{w["names"]["en"]}</span></th>']
+        for i, t in enumerate(data["traditions"]):
+            e = by_key.get((t["id"], w["id"]))
+            if not e:
+                cells.append(f'<td class="cell st-none" tabindex="0" role="button" data-col="{i}" aria-label="{w["names"]["ja"]}、{t["names"]["ja"]}には含まれない" data-t="{t["id"]}" data-w="{w["id"]}">—</td>')
+            else:
+                label = e.get("label_in_tradition") or STATUS_JA[e["status"]]
+                cells.append(f'<td class="cell st-{e["status"]}" tabindex="0" role="button" data-col="{i}" aria-label="{w["names"]["ja"]}、{t["names"]["ja"]}では{label}" data-t="{t["id"]}" data-w="{w["id"]}" '
+                             f'title="{t["names"]["ja"]}：{label}">{SHORT.get(label,label)}</td>')
+        rows.append(f'<tr id="row-{w["id"]}">' + "".join(cells) + "</tr>")
 table_html = head + "<tbody>" + "".join(rows) + "</tbody>"
 shown_html = f'{len(data["works"])} / {len(data["works"])} 書を表示'
 
@@ -97,17 +113,35 @@ h1{font-size:1.9rem;margin:0 0 .3rem;letter-spacing:.02em}
 .sub{color:var(--muted);margin:0;max-width:46rem}
 main{max-width:1200px;margin:0 auto;padding:0 1.2rem 3rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem;margin:1.2rem 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem}
-.card .name{font-weight:700;font-size:.95rem}
-.card .count{font-size:1.7rem;font-weight:800;color:var(--accent);line-height:1.2}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;
+  font:inherit;text-align:left;cursor:pointer;display:block;width:100%}
+.card:hover,.card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.card.active{outline:3px solid var(--accent);outline-offset:-3px;background:#f7f1e5}
+.card .name{display:block;font-weight:700;font-size:.95rem}
+.card .count{display:block;font-size:1.7rem;font-weight:800;color:var(--accent);line-height:1.2}
 .card .count small{font-size:.8rem;color:var(--muted);font-weight:400}
+.card-sub{display:block;color:var(--muted);font-size:.8rem}
+details.usage{margin:1.2rem 0 0;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:.7rem .95rem}
+details.usage summary{font-weight:700;cursor:pointer;font-size:1.05rem}
+details.usage ol{margin:.5rem 0 .2rem;padding-left:1.4rem;color:#3c362e}
 .controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 .6rem}
-.controls input[type=search]{padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;
+.searchwrap{position:relative;display:inline-flex}
+.controls input[type=search]{padding:.5rem 2rem .5rem .7rem;border:1px solid var(--line);border-radius:8px;
   background:var(--surface);font-size:.95rem;min-width:220px}
+#clearQ{position:absolute;right:.25rem;top:50%;transform:translateY(-50%);border:0;background:none;
+  font-size:1.05rem;line-height:1;color:var(--muted);cursor:pointer;padding:.25rem .4rem;display:none}
+.filter-chip,.copy-btn{font:inherit;font-size:.88rem;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:.32rem .8rem;cursor:pointer}
+.filter-chip:hover,.copy-btn:hover{border-color:var(--accent)}
+.filter-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .controls label{font-size:.9rem;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 1rem;font-size:.82rem}
 .chip{display:inline-flex;align-items:center;gap:.35rem;background:var(--surface);
   border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem}
+button.chip{font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+button.chip:hover{border-color:var(--accent)}
+button.chip[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:-2px;background:#f7f1e5}
 .dot{width:.7rem;height:.7rem;border-radius:3px;display:inline-block}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);
   max-height:75vh}
@@ -120,15 +154,31 @@ thead th.work{background:#f3efe6;z-index:3}
 th.work .en{display:block;color:var(--muted);font-weight:400;font-size:.75rem;margin-top:.1rem}
 td.cell{cursor:pointer;min-width:4.6rem}
 td.cell:hover,td.cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+td.cell.selected{outline:3px solid var(--accent);outline-offset:-3px}
+tr.hl th.work{background:#f3efe6}
+thead th.hl-col{background:#e8dfc9}
+td.cell.col-hl{filter:brightness(.95)}
+thead th.col-selected{background:#e2d3ae}
+td.cell.col-selected{box-shadow:inset 0 0 0 2px rgba(122,75,33,.45)}
+tr.group-row th{position:sticky;left:0;text-align:left;background:#efe9db;color:#5c4a2e;
+  font-size:.85rem;padding:.45rem .6rem;z-index:1}
 .st-canonical{background:#dcead9}.st-deuterocanonical{background:#e7efcf}
 .st-apocrypha{background:#f3e3c2}.st-appendix{background:#e9e2d2}
 .st-reading{background:#d7e6ec}.st-disputed{background:#f2d7d0}
 .st-none{background:var(--none);color:#6f675c}
-#detail{margin-top:1rem;background:var(--surface);border:1px solid var(--line);
-  border-radius:10px;padding:1rem 1.1rem;display:none}
-#detail h2{font-size:1.05rem;margin:0 0 .4rem}
+#detail{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);
+  border-top:2px solid var(--accent);box-shadow:0 -6px 24px rgba(29,26,22,.18);
+  padding:.9rem 1.2rem 1.1rem;max-height:55vh;overflow:auto;
+  transform:translateY(105%);transition:transform .22s ease;visibility:hidden}
+#detail.open{transform:translateY(0);visibility:visible}
+#detail .sheet-inner{max-width:1200px;margin:0 auto;position:relative}
+#detail h2{font-size:1.05rem;margin:0 7rem .4rem 0}
 #detail p{margin:.25rem 0;color:var(--ink)}
 #detail .muted{color:var(--muted);font-size:.88rem}
+#detail .sheet-actions{position:absolute;top:0;right:0;display:flex;gap:.45rem}
+#closeDetail{font:inherit;font-size:.88rem;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:.32rem .8rem;cursor:pointer}
+body.sheet-open{padding-bottom:40vh}
 .glossary{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem;margin:.8rem 0 1.4rem}
 .glossary .term{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.85rem .95rem}
 .glossary dt{font-weight:800;font-size:1rem;margin-bottom:.3rem}
@@ -140,7 +190,10 @@ td.cell:hover,td.cell:focus-visible{outline:2px solid var(--accent);outline-offs
 .faq details p{margin:.5rem 0;color:#3c362e;font-size:.94rem}
 .faq details ul{margin:.4rem 0;padding-left:1.3rem;color:#3c362e;font-size:.94rem}
 footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted);font-size:.88rem}
-@media (max-width:640px){h1{font-size:1.45rem}.card .count{font-size:1.35rem}}
+@media (max-width:640px){h1{font-size:1.45rem}.card .count{font-size:1.2rem}
+  .cards{grid-template-columns:repeat(3,1fr);gap:.45rem}
+  .card{padding:.55rem .6rem}.card .name{font-size:.82rem}.card-sub{display:none}
+  #detail h2{margin-right:0}#detail .sheet-actions{position:static;margin-top:.6rem}}
 </style>
 </head>
 <body>
@@ -151,24 +204,43 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
   同じ書が、ある伝統では正典、別の伝統では外典・第2正典になる。その食い違い自体を並べて保持します。本文は扱いません。</p>
 </header>
 <main>
-  <h2 style="font-size:1.15rem;margin:1.4rem 0 0">このサイトの使い方</h2>
-  <ol style="margin:.5rem 0 0;padding-left:1.4rem;color:#3c362e">
-    <li><strong>マトリクスのセルをクリック</strong>すると、その書物がその伝統でどう位置づけられているか（区分・並び順・数え方・出典）が表の下に表示されます。</li>
-    <li><strong>書名で検索</strong>すると、エノク書やマカバイ記のような書物をすぐに見つけられます。</li>
-    <li>表示中の状態は<strong>URLにそのまま反映</strong>されます。リンクをコピーして共有すれば、相手も同じ書物・同じ絞り込みを開けます。</li>
-    <li>データそのものはフッターのリンクから <strong>CSV / JSON / YAML</strong> で自由に使えます（CC0）。</li>
-  </ol>
+  <details class="usage">
+    <summary>このサイトの使い方</summary>
+    <ol>
+      <li><strong>マトリクスのセルをクリック</strong>すると、その書物がその伝統でどう位置づけられているか（区分・並び順・数え方・出典）が画面下部に表示されます。</li>
+      <li><strong>書名で検索</strong>したり、区分チップや凡例で絞り込むと、エノク書やマカバイ記のような書物をすぐに見つけられます。伝統のカードを押すと列がハイライトされ、内訳が見られます。</li>
+      <li>表示中の状態は<strong>URLにそのまま反映</strong>されます。「リンクをコピー」ボタンで共有すれば、相手も同じ書物・同じ絞り込みを開けます。</li>
+      <li>データそのものはフッターのリンクから <strong>CSV / JSON / YAML</strong> で自由に使えます（CC0）。</li>
+    </ol>
+  </details>
   <h2 style="font-size:1.15rem;margin:1.4rem 0 0">伝統ごとの書数</h2>
   <section class="cards" id="cards" aria-label="伝統ごとの書数">__CARDS__</section>
   <h2 style="font-size:1.15rem;margin:1.2rem 0 0">書物×伝統の正典マトリクス</h2>
   <div class="controls">
-    <input type="search" id="q" placeholder="書名で絞り込み（例：エノク、Tobit）" aria-label="書名で絞り込み">
+    <span class="searchwrap">
+      <input type="search" id="q" placeholder="書名で絞り込み（例：エノク、Tobit）" aria-label="書名で絞り込み">
+      <button type="button" id="clearQ" aria-label="検索をクリア">×</button>
+    </span>
+    <button type="button" class="filter-chip" data-group="all" aria-pressed="true">すべて</button>
+    <button type="button" class="filter-chip" data-group="diff" aria-pressed="false">扱いが分かれる書</button>
+    <button type="button" class="filter-chip" data-group="ot" aria-pressed="false">旧約</button>
+    <button type="button" class="filter-chip" data-group="nt" aria-pressed="false">新約</button>
+    <button type="button" class="filter-chip" data-group="extra" aria-pressed="false">外典・追加書</button>
+    <button type="button" class="copy-btn" id="copyLink">リンクをコピー</button>
     <span id="shown" style="color:var(--muted);font-size:.88rem">__SHOWN__</span>
   </div>
   <div class="legend" id="legend">__LEGEND__</div>
-  <p style="color:var(--muted);margin:.2rem 0 .5rem;font-size:.9rem">セルをクリックすると詳細（区分・並び順・数え方・出典）が表示されます。</p>
+  <p style="color:var(--muted);margin:.2rem 0 .5rem;font-size:.9rem">セルをクリックすると詳細（区分・並び順・数え方・出典）が画面下部に表示されます。凡例を押すとその位置づけを含む書だけに絞り込めます。</p>
   <div class="tablewrap"><table id="matrix" aria-label="正典マトリクス">__TABLE__</table></div>
-  <section id="detail" aria-live="polite"></section>
+  <section id="detail" role="dialog" aria-label="詳細" aria-live="polite">
+    <div class="sheet-inner">
+      <div class="sheet-actions">
+        <button type="button" class="copy-btn" id="copyLinkSheet">リンクをコピー</button>
+        <button type="button" id="closeDetail" aria-label="詳細を閉じる">閉じる ×</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </section>
   <h2 style="font-size:1.15rem;margin:1.6rem 0 0">用語の定義</h2>
   <p style="color:var(--muted);margin:.3rem 0 0">いずれも伝統に相対的な呼び方です。同じ書が伝統によって違う位置づけになります。</p>
   <dl class="glossary">
@@ -229,30 +301,88 @@ for(const e of DATA.entries) byKey[e.tradition_id+"|"+e.work_id]=e;
 // カード・凡例・マトリクスは静的HTMLとして生成済み。JSは絞り込みと詳細表示のみ担当。
 
 const table = document.getElementById("matrix");
+const WORK_GROUP = __WORK_GROUP__;
+const GROUP_NAMES = {ot:"旧約（共通39書）", nt:"新約（27書）",
+  extra:"第2正典・外典・追加書（26書）", ethiopian:"エチオピア教会規程書（8書）"};
+const XT = ["protestant","anglican","catholic","eastern-orthodox",
+            "syriac-peshitta","ethiopian-narrow","ethiopian-broad"];
+let currentGroup = "all", currentStatus = null;
+let selectedCell = null, selectedTrad = null;
+
+function isDiff(w){
+  const sts = new Set(XT.map(tid=>{
+    const e = byKey[tid+"|"+w.id]; return e ? e.status : "none";
+  }));
+  return sts.size > 1;
+}
+function groupMatch(w){
+  if(currentGroup==="all") return true;
+  if(currentGroup==="diff") return isDiff(w);
+  if(currentGroup==="extra") return WORK_GROUP[w.id]==="extra" || WORK_GROUP[w.id]==="ethiopian";
+  return WORK_GROUP[w.id]===currentGroup;
+}
+function statusMatch(w){
+  if(!currentStatus) return true;
+  return DATA.traditions.some(t=>{
+    const e = byKey[t.id+"|"+w.id];
+    return (e ? e.status : "none") === currentStatus;
+  });
+}
 function render(){
   const q = document.getElementById("q").value.trim().toLowerCase();
-  let works = DATA.works.filter(w=>{
+  document.getElementById("clearQ").style.display = q ? "block" : "none";
+  const works = DATA.works.filter(w=>{
     if(q && !(w.names.ja.includes(q) || w.names.en.toLowerCase().includes(q) || w.id.toLowerCase().includes(q)
       || (w.aliases||[]).some(a=>a.toLowerCase().includes(q)))) return false;
-    return true;
+    return groupMatch(w) && statusMatch(w);
   });
   document.getElementById("shown").textContent = works.length+" / "+DATA.works.length+" 書を表示";
   let h = "<thead><tr><th class='work' scope='col'>書物</th>"+
-    DATA.traditions.map(t=>`<th scope="col">${SHORT_TRAD[t.id]||t.names.ja}</th>`).join("")+"</tr></thead><tbody>";
+    DATA.traditions.map((t,i)=>`<th scope="col" data-col="${i}">${SHORT_TRAD[t.id]||t.names.ja}</th>`).join("")+"</tr></thead><tbody>";
+  let lastGroup = null;
   for(const w of works){
+    const g = WORK_GROUP[w.id];
+    if(g !== lastGroup){
+      h += `<tr class="group-row" data-group="${g}"><th colspan="${DATA.traditions.length+1}">${GROUP_NAMES[g]}</th></tr>`;
+      lastGroup = g;
+    }
     h += `<tr id="row-${w.id}"><th class="work" scope="row">${w.names.ja}<span class="en">${w.names.en}</span></th>`;
-    for(const t of DATA.traditions){
+    DATA.traditions.forEach((t,i)=>{
       const e = byKey[t.id+"|"+w.id];
-      if(!e){ h += `<td class="cell st-none" tabindex="0" role="button" aria-label="${w.names.ja}、${t.names.ja}には含まれない" data-t="${t.id}" data-w="${w.id}">—</td>`; }
+      if(!e){ h += `<td class="cell st-none" tabindex="0" role="button" data-col="${i}" aria-label="${w.names.ja}、${t.names.ja}には含まれない" data-t="${t.id}" data-w="${w.id}">—</td>`; }
       else{
         const label = e.label_in_tradition || STATUS[e.status].ja;
-        h += `<td class="cell st-${e.status}" tabindex="0" role="button" aria-label="${w.names.ja}、${t.names.ja}では${label}" data-t="${t.id}" data-w="${w.id}" title="${t.names.ja}：${label}">${SHORT[label]||label}</td>`;
+        h += `<td class="cell st-${e.status}" tabindex="0" role="button" data-col="${i}" aria-label="${w.names.ja}、${t.names.ja}では${label}" data-t="${t.id}" data-w="${w.id}" title="${t.names.ja}：${label}">${SHORT[label]||label}</td>`;
       }
-    }
+    });
     h += "</tr>";
   }
   table.innerHTML = h+"</tbody>";
+  applyColumnSelection();
+  if(selectedCell){
+    const td = table.querySelector(`td.cell[data-t="${selectedCell.t}"][data-w="${selectedCell.w}"]`);
+    if(td) td.classList.add("selected");
+  }
 }
+// 行・列クロスハイライト
+function setCrossHighlight(td){
+  table.querySelectorAll("tr.hl").forEach(tr=>tr.classList.remove("hl"));
+  table.querySelectorAll(".hl-col").forEach(el=>el.classList.remove("hl-col"));
+  table.querySelectorAll("td.col-hl").forEach(el=>el.classList.remove("col-hl"));
+  if(!td) return;
+  td.closest("tr").classList.add("hl");
+  const col = td.dataset.col;
+  const th = table.querySelector(`thead th[data-col="${col}"]`);
+  if(th) th.classList.add("hl-col");
+  table.querySelectorAll(`td.cell[data-col="${col}"]`).forEach(el=>el.classList.add("col-hl"));
+}
+table.addEventListener("mouseover",ev=>{
+  const td = ev.target.closest("td.cell"); if(td) setCrossHighlight(td);
+});
+table.addEventListener("mouseleave",()=>setCrossHighlight(null));
+table.addEventListener("focusin",ev=>{
+  const td = ev.target.closest("td.cell"); if(td) setCrossHighlight(td);
+});
 table.addEventListener("click",ev=>{
   const td = ev.target.closest("td.cell");
   if(td) showDetail(td.dataset.t, td.dataset.w);
@@ -273,11 +403,22 @@ function countingText(e){
   if(e.unit_count>1) return "総数に含む（この書を分けて"+e.unit_count+"書と数える）";
   return "総数に含む（1書）";
 }
+function openSheet(html){
+  document.getElementById("detailBody").innerHTML = html;
+  document.getElementById("detail").classList.add("open");
+  document.body.classList.add("sheet-open");
+}
+function closeSheet(){
+  document.getElementById("detail").classList.remove("open");
+  document.body.classList.remove("sheet-open");
+  selectedCell = null;
+  table.querySelectorAll("td.cell.selected").forEach(el=>el.classList.remove("selected"));
+  history.replaceState(null,"",location.pathname+location.search);
+}
 function showDetail(tid, wid){
   const t = DATA.traditions.find(x=>x.id===tid);
   const w = DATA.works.find(x=>x.id===wid);
   const e = byKey[tid+"|"+wid];
-  const box = document.getElementById("detail");
   let body;
   if(!e){
     body = `<p>${t.names.ja}には含まれていません。</p>`;
@@ -287,34 +428,139 @@ function showDetail(tid, wid){
       <p class="muted">区分：${e.section||"—"}／並び順：${e.order}／数え方：${countingText(e)}</p>`
       + (e.note?`<p>${e.note}</p>`:"");
   }
-  box.innerHTML = `<h2>${w.names.ja}（${w.names.en}）× ${t.names.ja}</h2>${body}
+  openSheet(`<h2>${w.names.ja}（${w.names.en}）× ${t.names.ja}</h2>${body}
     <p class="muted">伝統の数え方：${t.counting_note||""}</p>
-    <p class="muted">出典：${(t.sources||[]).join("／")}</p>`;
-  box.style.display="block";
+    <p class="muted">出典：${(t.sources||[]).join("／")}</p>`);
+  selectedCell = {t:tid, w:wid};
+  table.querySelectorAll("td.cell.selected").forEach(el=>el.classList.remove("selected"));
+  const td = table.querySelector(`td.cell[data-t="${tid}"][data-w="${wid}"]`);
+  if(td) td.classList.add("selected");
   history.replaceState(null,"",location.pathname+location.search+"#"+wid+"/"+tid);
-  box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+// 伝統カード：列ハイライト＋内訳
+function applyColumnSelection(){
+  table.querySelectorAll(".col-selected").forEach(el=>el.classList.remove("col-selected"));
+  if(!selectedTrad) return;
+  const i = DATA.traditions.findIndex(t=>t.id===selectedTrad);
+  const th = table.querySelector(`thead th[data-col="${i}"]`);
+  if(th) th.classList.add("col-selected");
+  table.querySelectorAll(`td.cell[data-col="${i}"]`).forEach(el=>el.classList.add("col-selected"));
+}
+function showTradition(tid){
+  const t = DATA.traditions.find(x=>x.id===tid);
+  const es = DATA.entries.filter(e=>e.tradition_id===tid);
+  const byLabel = {};
+  for(const e of es){
+    const label = e.label_in_tradition || STATUS[e.status].ja;
+    byLabel[label] = (byLabel[label]||0)+1;
+  }
+  const parts = Object.entries(byLabel).map(([k,v])=>`${k}${v}書`);
+  const absent = DATA.works.length - es.length;
+  if(absent>0) parts.push(`含まれない${absent}書`);
+  openSheet(`<h2>${t.names.ja}（${t.names.en}）</h2>
+    <p>公称書数：<strong>${t.declared_count}書</strong></p>
+    <p class="muted">内訳（収録エントリ${es.length}件）：${parts.join("／")}</p>
+    <p class="muted">数え方：${t.counting_note||""}</p>
+    <p class="muted">出典：${(t.sources||[]).join("／")}</p>`);
+}
+document.querySelectorAll(".card[data-trad]").forEach(card=>{
+  card.addEventListener("click",()=>{
+    const tid = card.dataset.trad;
+    if(selectedTrad===tid){
+      selectedTrad = null;
+      card.classList.remove("active");
+      applyColumnSelection();
+      closeSheet();
+      return;
+    }
+    selectedTrad = tid;
+    document.querySelectorAll(".card.active").forEach(c=>c.classList.remove("active"));
+    card.classList.add("active");
+    applyColumnSelection();
+    showTradition(tid);
+  });
+});
 function syncURL(){
   const params = new URLSearchParams();
   const q = document.getElementById("q").value.trim();
   if(q) params.set("q", q);
+  if(currentGroup!=="all") params.set("group", currentGroup);
+  if(currentStatus) params.set("status", currentStatus);
   const qs = params.toString();
   history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
 }
-const _render = render;
-render = function(){ _render(); syncURL(); };
-document.getElementById("q").addEventListener("input",render);
-// URLから状態を復元（?q= / #書物ID / #書物ID/伝統ID）
+function updateAndRender(){ render(); syncURL(); }
+document.getElementById("q").addEventListener("input",updateAndRender);
+document.getElementById("clearQ").addEventListener("click",()=>{
+  document.getElementById("q").value = "";
+  updateAndRender();
+  document.getElementById("q").focus();
+});
+document.querySelectorAll(".filter-chip[data-group]").forEach(chip=>{
+  chip.addEventListener("click",()=>{
+    currentGroup = chip.dataset.group;
+    document.querySelectorAll(".filter-chip[data-group]").forEach(c=>
+      c.setAttribute("aria-pressed", String(c===chip)));
+    updateAndRender();
+  });
+});
+document.querySelectorAll(".legend-chip[data-status]").forEach(chip=>{
+  chip.addEventListener("click",()=>{
+    const st = chip.dataset.status;
+    currentStatus = (currentStatus===st) ? null : st;
+    document.querySelectorAll(".legend-chip[data-status]").forEach(c=>
+      c.setAttribute("aria-pressed", String(c.dataset.status===currentStatus)));
+    updateAndRender();
+  });
+});
+async function copyLink(btn){
+  try{
+    await navigator.clipboard.writeText(location.href);
+  }catch(_){
+    const ta = document.createElement("textarea");
+    ta.value = location.href;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  const orig = btn.textContent;
+  btn.textContent = "コピーしました ✓";
+  setTimeout(()=>{ btn.textContent = orig; }, 1600);
+}
+document.getElementById("copyLink").addEventListener("click",ev=>copyLink(ev.currentTarget));
+document.getElementById("copyLinkSheet").addEventListener("click",ev=>copyLink(ev.currentTarget));
+document.getElementById("closeDetail").addEventListener("click",closeSheet);
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Escape"){ closeSheet(); return; }
+  if(ev.key==="/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
+    ev.preventDefault();
+    document.getElementById("q").focus();
+  }
+});
+// URLから状態を復元（?q= / ?group= / ?status= / #書物ID / #書物ID/伝統ID）
 (function(){
   const params = new URLSearchParams(location.search);
-  if(params.get("q")) document.getElementById("q").value = params.get("q");
-  if(params.get("q")) render();
+  let needRender = false;
+  if(params.get("q")){ document.getElementById("q").value = params.get("q"); needRender = true; }
+  const g = params.get("group");
+  if(g && ["diff","ot","nt","extra"].includes(g)){
+    currentGroup = g; needRender = true;
+    document.querySelectorAll(".filter-chip[data-group]").forEach(c=>
+      c.setAttribute("aria-pressed", String(c.dataset.group===g)));
+  }
+  const st = params.get("status");
+  if(st && STATUS[st]){
+    currentStatus = st; needRender = true;
+    document.querySelectorAll(".legend-chip[data-status]").forEach(c=>
+      c.setAttribute("aria-pressed", String(c.dataset.status===st)));
+  }
+  if(needRender) render();
   const hash = decodeURIComponent(location.hash.slice(1));
   if(hash){
     const [wid, tid] = hash.split("/");
     const row = document.getElementById("row-"+wid);
     if(row){
-      row.style.outline = "2px solid var(--accent)";
       row.scrollIntoView({block:"center"});
       if(tid && DATA.traditions.some(t=>t.id===tid)) showDetail(tid, wid);
     }
@@ -327,7 +573,9 @@ document.getElementById("q").addEventListener("input",render);
 
 out = ROOT / "docs" / "index.html"
 out.parent.mkdir(exist_ok=True)
+import json as _json
 out.write_text(html.replace("__PAYLOAD__", payload)
+  .replace("__WORK_GROUP__", _json.dumps(WORK_GROUP))
   .replace("__CARDS__", cards_html).replace("__LEGEND__", legend_html)
   .replace("__TABLE__", table_html).replace("__SHOWN__", shown_html), encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size} bytes)")
