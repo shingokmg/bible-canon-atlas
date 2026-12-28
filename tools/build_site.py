@@ -7,13 +7,64 @@ ROOT = Path(__file__).resolve().parent.parent
 data = json.loads((ROOT / "dist" / "canon.json").read_text(encoding="utf-8"))
 payload = json.dumps(data, ensure_ascii=False)
 
+
+# --- 静的プリレンダリング（SEO・JS無効時対応） ---
+STATUS_JA = {"canonical":"正典","deuterocanonical":"第2正典","apocrypha":"外典",
+  "appendix":"付録","reading":"朗読用","disputed":"係争・版により異なる","none":"含まれない"}
+STATUS_COLOR = {"canonical":"#2e6b34","deuterocanonical":"#7a9a3d","apocrypha":"#b07d2b",
+  "appendix":"#8a7a5c","reading":"#4a7a8c","disputed":"#a34a3a","none":"#d8d2c4"}
+SHORT = {"扱いは版・教会により異なる":"議論","外典（朗読用）":"朗読",
+  "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ":"朗読","アナギグノスコメナ／付録":"朗読／付録"}
+by_key = {(e["tradition_id"], e["work_id"]): e for e in data["entries"]}
+
+cards_html = "".join(
+  f'<div class="card"><div class="name">{t["names"]["ja"]}</div>'
+  f'<div class="count">{sum(e.get("unit_count",0) for e in data["entries"] if e["tradition_id"]==t["id"] and e["counts_toward_total"])}'
+  f'<small> 書</small></div><div style="color:var(--muted);font-size:.8rem">{t["names"]["en"]}</div></div>'
+  for t in data["traditions"])
+legend_html = "".join(
+  f'<span class="chip"><span class="dot" style="background:{STATUS_COLOR[k]}"></span>{v}</span>'
+  for k, v in STATUS_JA.items())
+import re as _re
+head = "<thead><tr><th class='work'>書物</th>" + "".join(
+  f'<th>{_re.sub(r"（.*）","",t["names"]["ja"])}</th>' for t in data["traditions"]) + "</tr></thead>"
+rows = []
+for w in data["works"]:
+    cells = [f'<td class="work">{w["names"]["ja"]}<span class="en">{w["names"]["en"]}</span></td>']
+    for t in data["traditions"]:
+        e = by_key.get((t["id"], w["id"]))
+        if not e:
+            cells.append(f'<td class="cell st-none" data-t="{t["id"]}" data-w="{w["id"]}">—</td>')
+        else:
+            label = e.get("label_in_tradition") or STATUS_JA[e["status"]]
+            cells.append(f'<td class="cell st-{e["status"]}" data-t="{t["id"]}" data-w="{w["id"]}" '
+                         f'title="{t["names"]["ja"]}：{label}">{SHORT.get(label,label)}</td>')
+    rows.append(f'<tr id="row-{w["id"]}">' + "".join(cells) + "</tr>")
+table_html = head + "<tbody>" + "".join(rows) + "</tbody>"
+shown_html = f'{len(data["works"])} / {len(data["works"])} 書を表示'
+
 html = """<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>正典アトラス | Bible Canon Atlas</title>
-<meta name="description" content="伝統ごとに異なる聖書の範囲・並び・位置づけを比較するデータと可視化。タナハ24書からエチオピア正教会81書まで、9伝統×100書。">
+<title>正典アトラス｜伝統で異なる聖書の範囲・外典・第2正典を比較するデータセット</title>
+<meta name="description" content="聖書の正典は伝統ごとに異なる。タナハ24書、プロテスタント66書、カトリック73書、エチオピア正教会81書まで、9伝統×100書の範囲・並び・外典／第2正典の位置づけを比較できるCC0データセットと可視化。">
+<link rel="canonical" href="https://shingokmg.github.io/bible-canon-atlas/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset",
+ "name":"正典アトラス（Bible Canon Atlas）",
+ "description":"伝統ごとに異なる聖書の範囲・並び・位置づけを比較するデータセット。9伝統×100書。",
+ "url":"https://shingokmg.github.io/bible-canon-atlas/",
+ "license":"https://creativecommons.org/publicdomain/zero/1.0/",
+ "creator":{"@type":"Person","name":"Shingo Kumagai"},
+ "keywords":["聖書","正典","外典","第2正典","タナハ","エチオピア正教会","canon","Bible","dataset"],
+ "distribution":[
+  {"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/matrix.csv"},
+  {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/canon.json"}]}
+</script>
 <meta property="og:title" content="正典アトラス | Bible Canon Atlas">
 <meta property="og:description" content="伝統ごとに異なる「聖書」の範囲・並び・位置づけを比較するデータと可視化。9伝統×100書、データはCC0。">
 <meta property="og:type" content="website">
@@ -74,17 +125,20 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
 <header>
   <h1>正典アトラス</h1>
   <p class="sub">伝統ごとに異なる「聖書」の範囲・並び・位置づけを比較するデータと可視化。
-  同じ書が、ある伝統では正典、別の伝統では外典になる。その食い違い自体を並べて保持します。本文は扱いません。</p>
+  タナハ24書、プロテスタント66書、カトリック73書、東方正教会76書、エチオピア正教会81書。
+  同じ書が、ある伝統では正典、別の伝統では外典・第2正典になる。その食い違い自体を並べて保持します。本文は扱いません。</p>
 </header>
 <main>
-  <section class="cards" id="cards" aria-label="伝統ごとの書数"></section>
+  <h2 style="font-size:1.15rem;margin:1.4rem 0 0">伝統ごとの書数</h2>
+  <section class="cards" id="cards" aria-label="伝統ごとの書数">__CARDS__</section>
+  <h2 style="font-size:1.15rem;margin:1.2rem 0 0">書物×伝統の正典マトリクス</h2>
   <div class="controls">
     <input type="search" id="q" placeholder="書名で絞り込み（例：エノク、Tobit）" aria-label="書名で絞り込み">
     <label><input type="checkbox" id="diffOnly"> 伝統で扱いが分かれる書だけ</label>
-    <span id="shown" style="color:var(--muted);font-size:.88rem"></span>
+    <span id="shown" style="color:var(--muted);font-size:.88rem">__SHOWN__</span>
   </div>
-  <div class="legend" id="legend"></div>
-  <div class="tablewrap"><table id="matrix" aria-label="正典マトリクス"></table></div>
+  <div class="legend" id="legend">__LEGEND__</div>
+  <div class="tablewrap"><table id="matrix" aria-label="正典マトリクス">__TABLE__</table></div>
   <section id="detail" aria-live="polite"></section>
 </main>
 <footer>
@@ -112,18 +166,7 @@ const SHORT = {"扱いは版・教会により異なる":"議論","外典（朗�
 const byKey = {};
 for(const e of DATA.entries) byKey[e.tradition_id+"|"+e.work_id]=e;
 
-// 伝統カード
-document.getElementById("cards").innerHTML = DATA.traditions.map(t=>{
-  const n = DATA.entries.filter(e=>e.tradition_id===t.id && e.counts_toward_total)
-    .reduce((s,e)=>s+(e.unit_count||0),0);
-  return `<div class="card"><div class="name">${t.names.ja}</div>
-    <div class="count">${n}<small> 書</small></div>
-    <div style="color:var(--muted);font-size:.8rem">${t.names.en}</div></div>`;
-}).join("");
-
-// 凡例
-document.getElementById("legend").innerHTML = Object.entries(STATUS).map(([k,v])=>
-  `<span class="chip"><span class="dot" style="background:${v.color}"></span>${v.ja}</span>`).join("");
+// カード・凡例・マトリクスは静的HTMLとして生成済み。JSは絞り込みと詳細表示のみ担当。
 
 const table = document.getElementById("matrix");
 function render(){
@@ -155,10 +198,11 @@ function render(){
     h += "</tr>";
   }
   table.innerHTML = h+"</tbody>";
-  table.querySelectorAll("td.cell").forEach(td=>{
-    td.addEventListener("click",()=>showDetail(td.dataset.t, td.dataset.w));
-  });
 }
+table.addEventListener("click",ev=>{
+  const td = ev.target.closest("td.cell");
+  if(td) showDetail(td.dataset.t, td.dataset.w);
+});
 function showDetail(tid, wid){
   const t = DATA.traditions.find(x=>x.id===tid);
   const w = DATA.works.find(x=>x.id===wid);
@@ -197,7 +241,7 @@ document.getElementById("diffOnly").addEventListener("change",render);
   const params = new URLSearchParams(location.search);
   if(params.get("q")) document.getElementById("q").value = params.get("q");
   if(params.get("diff")==="1") document.getElementById("diffOnly").checked = true;
-  render();
+  if(params.get("q") || params.get("diff")==="1") render();
   const hash = decodeURIComponent(location.hash.slice(1));
   if(hash){
     const [wid, tid] = hash.split("/");
@@ -216,5 +260,7 @@ document.getElementById("diffOnly").addEventListener("change",render);
 
 out = ROOT / "docs" / "index.html"
 out.parent.mkdir(exist_ok=True)
-out.write_text(html.replace("__PAYLOAD__", payload), encoding="utf-8")
+out.write_text(html.replace("__PAYLOAD__", payload)
+  .replace("__CARDS__", cards_html).replace("__LEGEND__", legend_html)
+  .replace("__TABLE__", table_html).replace("__SHOWN__", shown_html), encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size} bytes)")
