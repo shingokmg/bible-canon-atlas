@@ -13,7 +13,13 @@ html = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>正典アトラス | Bible Canon Atlas</title>
-<meta name="description" content="伝統ごとに異なる聖書の範囲・並び・位置づけを比較するデータと可視化。">
+<meta name="description" content="伝統ごとに異なる聖書の範囲・並び・位置づけを比較するデータと可視化。タナハ24書からエチオピア正教会81書まで、9伝統×100書。">
+<meta property="og:title" content="正典アトラス | Bible Canon Atlas">
+<meta property="og:description" content="伝統ごとに異なる「聖書」の範囲・並び・位置づけを比較するデータと可視化。9伝統×100書、データはCC0。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shingokmg.github.io/bible-canon-atlas/">
+<meta property="og:image" content="https://shingokmg.github.io/bible-canon-atlas/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#faf8f3; --surface:#ffffff; --ink:#1d1a16; --muted:#6f675c; --line:#e3ddd2;
@@ -82,8 +88,13 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
   <section id="detail" aria-live="polite"></section>
 </main>
 <footer>
-  <p>データ：CC0／コード：MIT。判定の出典と未確定部分はリポジトリのREADMEとデータ内注記に明記しています。
+  <p>データ：CC0／コード：MIT。判定の出典と未確定部分は
+  <a href="https://github.com/shingokmg/bible-canon-atlas">GitHubリポジトリ</a>のREADMEとデータ内注記に明記しています。
   「正しい正典」を決めるものではなく、伝統ごとの主張を並べたものです。</p>
+  <p>データ直リンク：
+  <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/matrix.csv">matrix.csv</a>／
+  <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/canon.json">canon.json</a>／
+  <a href="https://github.com/shingokmg/bible-canon-atlas/tree/main/data">data/（YAML）</a></p>
 </footer>
 <script>
 const DATA = __PAYLOAD__;
@@ -96,6 +107,8 @@ const STATUS = {
   disputed:{ja:"係争・版により異なる",color:"#a34a3a"},
   none:{ja:"含まれない",color:"#d8d2c4"}
 };
+const SHORT = {"扱いは版・教会により異なる":"議論","外典（朗読用）":"朗読",
+  "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ":"朗読","アナギグノスコメナ／付録":"朗読／付録"};
 const byKey = {};
 for(const e of DATA.entries) byKey[e.tradition_id+"|"+e.work_id]=e;
 
@@ -130,13 +143,13 @@ function render(){
   let h = "<thead><tr><th class='work'>書物</th>"+
     DATA.traditions.map(t=>`<th>${t.names.ja.replace(/（.*）/,"")}</th>`).join("")+"</tr></thead><tbody>";
   for(const w of works){
-    h += `<tr><td class="work">${w.names.ja}<span class="en">${w.names.en}</span></td>`;
+    h += `<tr id="row-${w.id}"><td class="work">${w.names.ja}<span class="en">${w.names.en}</span></td>`;
     for(const t of DATA.traditions){
       const e = byKey[t.id+"|"+w.id];
       if(!e){ h += `<td class="cell st-none" data-t="${t.id}" data-w="${w.id}">—</td>`; }
       else{
         const label = e.label_in_tradition || STATUS[e.status].ja;
-        h += `<td class="cell st-${e.status}" data-t="${t.id}" data-w="${w.id}" title="${t.names.ja}：${label}">${label}</td>`;
+        h += `<td class="cell st-${e.status}" data-t="${t.id}" data-w="${w.id}" title="${t.names.ja}：${label}">${SHORT[label]||label}</td>`;
       }
     }
     h += "</tr>";
@@ -164,11 +177,38 @@ function showDetail(tid, wid){
     <p class="muted">伝統の数え方：${t.counting_note||""}</p>
     <p class="muted">出典：${(t.sources||[]).join("／")}</p>`;
   box.style.display="block";
+  history.replaceState(null,"",location.pathname+location.search+"#"+wid+"/"+tid);
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+function syncURL(){
+  const params = new URLSearchParams();
+  const q = document.getElementById("q").value.trim();
+  if(q) params.set("q", q);
+  if(document.getElementById("diffOnly").checked) params.set("diff","1");
+  const qs = params.toString();
+  history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
+}
+const _render = render;
+render = function(){ _render(); syncURL(); };
 document.getElementById("q").addEventListener("input",render);
 document.getElementById("diffOnly").addEventListener("change",render);
-render();
+// URLから状態を復元（?q= / ?diff=1 / #書物ID / #書物ID/伝統ID）
+(function(){
+  const params = new URLSearchParams(location.search);
+  if(params.get("q")) document.getElementById("q").value = params.get("q");
+  if(params.get("diff")==="1") document.getElementById("diffOnly").checked = true;
+  render();
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if(hash){
+    const [wid, tid] = hash.split("/");
+    const row = document.getElementById("row-"+wid);
+    if(row){
+      row.style.outline = "2px solid var(--accent)";
+      row.scrollIntoView({block:"center"});
+      if(tid && DATA.traditions.some(t=>t.id===tid)) showDetail(tid, wid);
+    }
+  }
+})();
 </script>
 </body>
 </html>
