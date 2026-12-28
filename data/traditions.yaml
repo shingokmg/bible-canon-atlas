@@ -1,4 +1,10 @@
 traditions:
+  - id: samaritan
+    names: {ja: サマリア人, en: Samaritan}
+    declared_count: 5
+    counting_note: モーセ五書のみを聖典とする。
+    sources:
+      - "サマリア五書に関する学術的記述（例：Emanuel Tov, Textual Criticism of the Hebrew Bible）"
   - id: tanakh
     names: {ja: タナハ（ユダヤ教）, en: Tanakh (Judaism)}
     declared_count: 24
@@ -9,12 +15,6 @@ traditions:
     sources:
       - "バビロニア・タルムード「ババ・バトラ」14b（書物の順序に関する伝承）"
       - "Jewish Publication Society, Tanakh: The Holy Scriptures（書目構成）"
-  - id: samaritan
-    names: {ja: サマリア人, en: Samaritan}
-    declared_count: 5
-    counting_note: モーセ五書のみを聖典とする。
-    sources:
-      - "サマリア五書に関する学術的記述（例：Emanuel Tov, Textual Criticism of the Hebrew Bible）"
   - id: protestant
     names: {ja: プロテスタント, en: Protestant}
     declared_count: 66
@@ -25,6 +25,14 @@ traditions:
     sources:
       - "ウェストミンスター信仰告白 第1章（正典書目）"
       - "マルティン・ルター訳聖書における外典の配置に関する学術的記述"
+  - id: anglican
+    names: {ja: 聖公会, en: Anglican}
+    declared_count: 66
+    counting_note: >-
+      正典は旧約39書と新約27書の計66書。外典は教義の根拠とはせず、生活の模範と教訓のために
+      読むものとして位置づけられる。本データでは外典を reading として総数に含めない。
+    sources:
+      - "聖公会三十九箇条 第6条（聖書の十分性と外典の位置づけ）"
   - id: catholic
     names: {ja: カトリック, en: Roman Catholic}
     declared_count: 73
@@ -47,6 +55,18 @@ traditions:
     sources:
       - "エルサレム教会会議（1672年）の信仰告白（ドシテオス信仰告白）"
       - "Eugen J. Pentiuc, The Old Testament in Eastern Orthodox Tradition (2014)"
+  - id: syriac-peshitta
+    names: {ja: シリア語ペシッタ, en: Syriac Peshitta}
+    declared_count: 61
+    counting_note: >-
+      伝統的なペシッタは旧約39書と新約22書の計61書。新約にはペトロの手紙二、ヨハネの手紙二・三、
+      ユダの手紙、ヨハネの黙示録が含まれず、これらは後に別のシリア語訳で補われた。
+      旧約については、第2正典にあたる書物がシリア語写本・版に伝わるものの、
+      正典としての位置づけは教会・版により一様でないため、本データでは disputed として総数に含めない。
+      書物の並びも版により異なる。
+    sources:
+      - "Sebastian P. Brock, The Bible in the Syriac Tradition (2nd ed., 2006)"
+      - "Peshitta Institute, The Old Testament in Syriac according to the Peshitta Version（書目構成）"
   - id: ethiopian-narrow
     names: {ja: エチオピア正教会（狭義）, en: Ethiopian Orthodox Tewahedo (narrower canon)}
     declared_count: 81
@@ -69,23 +89,3 @@ traditions:
     sources:
       - "R. W. Cowley, 'The Biblical Canon of the Ethiopian Orthodox Church Today,' Ostkirchliche Studien 23 (1974)"
       - "エチオピア正教会公式サイトの書目（旧約46書・新約35書）"
-  - id: syriac-peshitta
-    names: {ja: シリア語ペシッタ, en: Syriac Peshitta}
-    declared_count: 61
-    counting_note: >-
-      伝統的なペシッタは旧約39書と新約22書の計61書。新約にはペトロの手紙二、ヨハネの手紙二・三、
-      ユダの手紙、ヨハネの黙示録が含まれず、これらは後に別のシリア語訳で補われた。
-      旧約については、第2正典にあたる書物がシリア語写本・版に伝わるものの、
-      正典としての位置づけは教会・版により一様でないため、本データでは disputed として総数に含めない。
-      書物の並びも版により異なる。
-    sources:
-      - "Sebastian P. Brock, The Bible in the Syriac Tradition (2nd ed., 2006)"
-      - "Peshitta Institute, The Old Testament in Syriac according to the Peshitta Version（書目構成）"
-  - id: anglican
-    names: {ja: 聖公会, en: Anglican}
-    declared_count: 66
-    counting_note: >-
-      正典は旧約39書と新約27書の計66書。外典は教義の根拠とはせず、生活の模範と教訓のために
-      読むものとして位置づけられる。本データでは外典を reading として総数に含めない。
-    sources:
-      - "聖公会三十九箇条 第6条（聖書の十分性と外典の位置づけ）"
