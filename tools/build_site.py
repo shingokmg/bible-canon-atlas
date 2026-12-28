@@ -122,6 +122,10 @@ td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
 #detail h2{font-size:1.05rem;margin:0 0 .4rem}
 #detail p{margin:.25rem 0;color:var(--ink)}
 #detail .muted{color:var(--muted);font-size:.88rem}
+.glossary{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem;margin:.8rem 0 1.4rem}
+.glossary .term{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.85rem .95rem}
+.glossary dt{font-weight:800;font-size:1rem;margin-bottom:.3rem}
+.glossary dd{margin:0;color:#3c362e;font-size:.92rem}
 footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted);font-size:.88rem}
 @media (max-width:640px){h1{font-size:1.45rem}.card .count{font-size:1.35rem}}
 </style>
@@ -145,6 +149,16 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
   <div class="legend" id="legend">__LEGEND__</div>
   <div class="tablewrap"><table id="matrix" aria-label="正典マトリクス">__TABLE__</table></div>
   <section id="detail" aria-live="polite"></section>
+  <h2 style="font-size:1.15rem;margin:1.6rem 0 0">用語の定義</h2>
+  <p style="color:var(--muted);margin:.3rem 0 0">いずれも伝統に相対的な呼び方です。同じ書が伝統によって違う位置づけになります。</p>
+  <dl class="glossary">
+    <div class="term"><dt>正典（カノン）</dt><dd>共同体が「聖書」として公式に認め、信仰と生活の基準とする書物の範囲。ギリシア語で「物差し・基準」を意味するカノンに由来します。どの書が入るかは伝統ごとに異なります。</dd></div>
+    <div class="term"><dt>聖典</dt><dd>聖なる書物として尊ばれる書物一般を指す広い言葉。本サイトでは、キリスト教の「正典」という枠組みをそのまま当てはめないため、タナハとサマリア人の書物にこの表記を使っています。</dd></div>
+    <div class="term"><dt>第2正典</dt><dd>カトリック教会が正典に含める、ヘブライ語聖書にはないギリシア語伝承の書物（トビト記、ユディト記、マカバイ記一・二など）。宗教改革でプロテスタントが正典から外したため、位置づけが伝統で分かれる代表例です。</dd></div>
+    <div class="term"><dt>外典（アポクリファ）</dt><dd>正典には含まれないが、古代から伝わり読まれてきた書物。プロテスタントでは第2正典にあたる書物を「外典」と呼んで聖書の付録として印刷することがあります。エノク書やヨベル書のように、ある伝統では正典・別の伝統では外典になる書もあります。</dd></div>
+    <div class="term"><dt>朗読用（アナギグノスコメナ）</dt><dd>東方正教会などで「読まれる書」とされ、礼拝や教育での朗読に用いられるが、正典とは区別される書物。</dd></div>
+    <div class="term"><dt>付録／議論</dt><dd>聖書の巻末付録として印刷される書物（付録）、および教会・版によって扱いが一様でない書物（議論）。本サイトでは公称書数には数えていません。</dd></div>
+  </dl>
 </main>
 <footer>
   <p>データ：CC0／コード：MIT。判定の出典と未確定部分は
