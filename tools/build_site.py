@@ -33,8 +33,8 @@ legend_html = "".join(
 import re as _re
 SHORT_TRAD = {"tanakh":"タナハ","samaritan":"サマリア人","protestant":"プロテスタント",
   "catholic":"カトリック","eastern-orthodox":"東方正教会",
-  "ethiopian-narrow":"エチオピア（狭義）","ethiopian-broad":"エチオピア（広義）",
-  "syriac-peshitta":"シリア語ペシッタ","anglican":"聖公会"}
+  "ethiopian-narrow":"エチオピア<br>（狭義）","ethiopian-broad":"エチオピア<br>（広義）",
+  "syriac-peshitta":"シリア語<br>ペシッタ","anglican":"聖公会"}
 # 区分は書物マスタの並びに基づく：0-38 旧約共通39書 / 39-65 新約27書 /
 # 66-91 第2正典・外典・追加書26書 / 92-99 エチオピア教会規程書8書
 GROUPS = [("ot", "旧約（共通39書）", 0, 39), ("nt", "新約（27書）", 39, 66),
@@ -291,8 +291,8 @@ const STATUS = {
 };
 const SHORT_TRAD = {"tanakh":"タナハ","samaritan":"サマリア人","protestant":"プロテスタント",
   "catholic":"カトリック","eastern-orthodox":"東方正教会",
-  "ethiopian-narrow":"エチオピア（狭義）","ethiopian-broad":"エチオピア（広義）",
-  "syriac-peshitta":"シリア語ペシッタ","anglican":"聖公会"};
+  "ethiopian-narrow":"エチオピア<br>（狭義）","ethiopian-broad":"エチオピア<br>（広義）",
+  "syriac-peshitta":"シリア語<br>ペシッタ","anglican":"聖公会"};
 const SHORT = {"扱いは版・教会により異なる":"議論","外典（朗読用）":"朗読",
   "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ（追加部分）":"朗読","アナギグノスコメナ／付録":"朗読／付録"};
 const byKey = {};
