@@ -138,6 +138,13 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
   同じ書が、ある伝統では正典、別の伝統では外典・第2正典になる。その食い違い自体を並べて保持します。本文は扱いません。</p>
 </header>
 <main>
+  <h2 style="font-size:1.15rem;margin:1.4rem 0 0">このサイトの使い方</h2>
+  <ol style="margin:.5rem 0 0;padding-left:1.4rem;color:#3c362e">
+    <li><strong>マトリクスのセルをクリック</strong>すると、その書物がその伝統でどう位置づけられているか（区分・並び順・数え方・出典）が表の下に表示されます。</li>
+    <li><strong>書名で検索</strong>したり、「伝統で扱いが分かれる書だけ」にチェックを入れると、エノク書やマカバイ記のように伝統で扱いが割れる書だけを絞り込めます。</li>
+    <li>表示中の状態は<strong>URLにそのまま反映</strong>されます。リンクをコピーして共有すれば、相手も同じ書物・同じ絞り込みを開けます。</li>
+    <li>データそのものはフッターのリンクから <strong>CSV / JSON / YAML</strong> で自由に使えます（CC0）。</li>
+  </ol>
   <h2 style="font-size:1.15rem;margin:1.4rem 0 0">伝統ごとの書数</h2>
   <section class="cards" id="cards" aria-label="伝統ごとの書数">__CARDS__</section>
   <h2 style="font-size:1.15rem;margin:1.2rem 0 0">書物×伝統の正典マトリクス</h2>
@@ -147,6 +154,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
     <span id="shown" style="color:var(--muted);font-size:.88rem">__SHOWN__</span>
   </div>
   <div class="legend" id="legend">__LEGEND__</div>
+  <p style="color:var(--muted);margin:.2rem 0 .5rem;font-size:.9rem">セルをクリックすると詳細（区分・並び順・数え方・出典）が表示されます。</p>
   <div class="tablewrap"><table id="matrix" aria-label="正典マトリクス">__TABLE__</table></div>
   <section id="detail" aria-live="polite"></section>
   <h2 style="font-size:1.15rem;margin:1.6rem 0 0">用語の定義</h2>
