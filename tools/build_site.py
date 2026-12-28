@@ -19,15 +19,20 @@ by_key = {(e["tradition_id"], e["work_id"]): e for e in data["entries"]}
 
 cards_html = "".join(
   f'<div class="card"><div class="name">{t["names"]["ja"]}</div>'
-  f'<div class="count">{sum(e.get("unit_count",0) for e in data["entries"] if e["tradition_id"]==t["id"] and e["counts_toward_total"])}'
-  f'<small> 書</small></div><div style="color:var(--muted);font-size:.8rem">{t["names"]["en"]}</div></div>'
+  f'<div class="count">{t["declared_count"]}<small> 書</small></div>'
+  f'<div style="color:var(--muted);font-size:.8rem">{t["names"]["en"]}'
+  f'（収録エントリ {sum(1 for e in data["entries"] if e["tradition_id"]==t["id"])}）</div></div>'
   for t in data["traditions"])
 legend_html = "".join(
   f'<span class="chip"><span class="dot" style="background:{STATUS_COLOR[k]}"></span>{v}</span>'
   for k, v in STATUS_JA.items())
 import re as _re
+SHORT_TRAD = {"tanakh":"タナハ","samaritan":"サマリア人","protestant":"プロテスタント",
+  "catholic":"カトリック","eastern-orthodox":"東方正教会",
+  "ethiopian-narrow":"エチオピア（狭義）","ethiopian-broad":"エチオピア（広義）",
+  "syriac-peshitta":"シリア語ペシッタ","anglican":"聖公会"}
 head = "<thead><tr><th class='work'>書物</th>" + "".join(
-  f'<th>{_re.sub(r"（.*）","",t["names"]["ja"])}</th>' for t in data["traditions"]) + "</tr></thead>"
+  f'<th>{SHORT_TRAD.get(t["id"], t["names"]["ja"])}</th>' for t in data["traditions"]) + "</tr></thead>"
 rows = []
 for w in data["works"]:
     cells = [f'<td class="work">{w["names"]["ja"]}<span class="en">{w["names"]["en"]}</span></td>']
@@ -161,6 +166,10 @@ const STATUS = {
   disputed:{ja:"係争・版により異なる",color:"#a34a3a"},
   none:{ja:"含まれない",color:"#d8d2c4"}
 };
+const SHORT_TRAD = {"tanakh":"タナハ","samaritan":"サマリア人","protestant":"プロテスタント",
+  "catholic":"カトリック","eastern-orthodox":"東方正教会",
+  "ethiopian-narrow":"エチオピア（狭義）","ethiopian-broad":"エチオピア（広義）",
+  "syriac-peshitta":"シリア語ペシッタ","anglican":"聖公会"};
 const SHORT = {"扱いは版・教会により異なる":"議論","外典（朗読用）":"朗読",
   "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ":"朗読","アナギグノスコメナ／付録":"朗読／付録"};
 const byKey = {};
@@ -184,7 +193,7 @@ function render(){
   });
   document.getElementById("shown").textContent = works.length+" / "+DATA.works.length+" 書を表示";
   let h = "<thead><tr><th class='work'>書物</th>"+
-    DATA.traditions.map(t=>`<th>${t.names.ja.replace(/（.*）/,"")}</th>`).join("")+"</tr></thead><tbody>";
+    DATA.traditions.map(t=>`<th>${SHORT_TRAD[t.id]||t.names.ja}</th>`).join("")+"</tr></thead><tbody>";
   for(const w of works){
     h += `<tr id="row-${w.id}"><td class="work">${w.names.ja}<span class="en">${w.names.en}</span></td>`;
     for(const t of DATA.traditions){
