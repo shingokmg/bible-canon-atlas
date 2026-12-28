@@ -11,8 +11,8 @@ payload = json.dumps(data, ensure_ascii=False)
 # --- 静的プリレンダリング（SEO・JS無効時対応） ---
 STATUS_JA = {"canonical":"正典","deuterocanonical":"第2正典","apocrypha":"外典",
   "appendix":"付録","reading":"朗読用","disputed":"係争・版により異なる","none":"含まれない"}
-STATUS_COLOR = {"canonical":"#2e6b34","deuterocanonical":"#7a9a3d","apocrypha":"#b07d2b",
-  "appendix":"#8a7a5c","reading":"#4a7a8c","disputed":"#a34a3a","none":"#d8d2c4"}
+STATUS_COLOR = {"canonical":"#0969da","deuterocanonical":"#8250df","apocrypha":"#bc4c00",
+  "appendix":"#59636e","reading":"#1a7f37","disputed":"#bf3989","none":"#d1d9e0"}
 SHORT = {"扱いは版・教会により異なる":"議論","外典（朗読用）":"朗読",
   "アナギグノスコメナ（読まれる書）":"朗読","アナギグノスコメナ（追加部分）":"朗読","アナギグノスコメナ／付録":"朗読／付録"}
 by_key = {(e["tradition_id"], e["work_id"]): e for e in data["entries"]}
@@ -101,9 +101,9 @@ html = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
-  --bg:#faf8f3; --surface:#ffffff; --ink:#1d1a16; --muted:#6f675c; --line:#e3ddd2;
-  --accent:#7a4b21; --canon:#2e6b34; --deutero:#7a9a3d; --apoc:#b07d2b;
-  --appendix:#8a7a5c; --reading:#4a7a8c; --disputed:#a34a3a; --none:#efece5;
+  --bg:#ffffff; --surface:#ffffff; --ink:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --accent:#0969da; --canon:#0969da; --deutero:#8250df; --apoc:#bc4c00;
+  --appendix:#59636e; --reading:#1a7f37; --disputed:#bf3989; --none:#f6f8fa;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -116,7 +116,7 @@ main{max-width:1200px;margin:0 auto;padding:0 1.2rem 3rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;
   font:inherit;text-align:left;cursor:pointer;display:block;width:100%}
 .card:hover,.card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.card.active{outline:3px solid var(--accent);outline-offset:-3px;background:#f7f1e5}
+.card.active{outline:3px solid var(--accent);outline-offset:-3px;background:#ddf4ff}
 .card .name{display:block;font-weight:700;font-size:.95rem}
 .card .count{display:block;font-size:1.7rem;font-weight:800;color:var(--accent);line-height:1.2}
 .card .count small{font-size:.8rem;color:var(--muted);font-weight:400}
@@ -124,7 +124,7 @@ main{max-width:1200px;margin:0 auto;padding:0 1.2rem 3rem}
 details.usage{margin:1.2rem 0 0;background:var(--surface);border:1px solid var(--line);
   border-radius:10px;padding:.7rem .95rem}
 details.usage summary{font-weight:700;cursor:pointer;font-size:1.05rem}
-details.usage ol{margin:.5rem 0 .2rem;padding-left:1.4rem;color:#3c362e}
+details.usage ol{margin:.5rem 0 .2rem;padding-left:1.4rem;color:#1f2328}
 .controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 .6rem}
 .searchwrap{position:relative;display:inline-flex}
 .controls input[type=search]{padding:.5rem 2rem .5rem .7rem;border:1px solid var(--line);border-radius:8px;
@@ -141,34 +141,34 @@ details.usage ol{margin:.5rem 0 .2rem;padding-left:1.4rem;color:#3c362e}
   border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem}
 button.chip{font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
 button.chip:hover{border-color:var(--accent)}
-button.chip[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:-2px;background:#f7f1e5}
+button.chip[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:-2px;background:#ddf4ff}
 .dot{width:.7rem;height:.7rem;border-radius:3px;display:inline-block}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);
   max-height:75vh}
 table{border-collapse:separate;border-spacing:0;font-size:.85rem;min-width:980px;width:100%}
 th,td{padding:.32rem .45rem;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 thead th[data-trad]{cursor:pointer}
-thead th{position:sticky;top:0;background:#f3efe6;z-index:2;font-size:.8rem}
+thead th{position:sticky;top:0;background:#f6f8fa;z-index:2;font-size:.8rem}
 th.work{position:sticky;left:0;background:var(--surface);text-align:left;z-index:1;
   font-weight:600;min-width:9.5rem;max-width:11rem;white-space:normal;line-height:1.35}
-thead th.work{background:#f3efe6;z-index:3}
+thead th.work{background:#f6f8fa;z-index:3}
 th.work .en{display:block;color:var(--muted);font-weight:400;font-size:.75rem;margin-top:.1rem}
 td.cell{cursor:pointer;min-width:4.6rem}
 td.cell:hover,td.cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 td.cell.selected{outline:3px solid var(--accent);outline-offset:-3px}
-tr.hl th.work{background:#f3efe6}
-thead th.hl-col{background:#e8dfc9}
+tr.hl th.work{background:#f6f8fa}
+thead th.hl-col{background:#eaeef2}
 td.cell.col-hl{filter:brightness(.95)}
-thead th.col-selected{background:#e2d3ae}
-td.cell.col-selected{box-shadow:inset 0 0 0 2px rgba(122,75,33,.45)}
-tr.group-row th{position:sticky;left:0;text-align:left;background:#efe9db;color:#5c4a2e;
+thead th.col-selected{background:#ddf4ff}
+td.cell.col-selected{box-shadow:inset 0 0 0 2px rgba(9,105,218,.45)}
+tr.group-row th{position:sticky;left:0;text-align:left;background:#eaeef2;color:#1f2328;
   font-size:.85rem;padding:.45rem .6rem;z-index:1}
-.st-canonical{background:#dcead9}.st-deuterocanonical{background:#e7efcf}
-.st-apocrypha{background:#f3e3c2}.st-appendix{background:#e9e2d2}
-.st-reading{background:#d7e6ec}.st-disputed{background:#f2d7d0}
-.st-none{background:var(--none);color:#6f675c}
+.st-canonical{background:#ddf4ff;color:#0969da}.st-deuterocanonical{background:#fbefff;color:#8250df}
+.st-apocrypha{background:#fff1e5;color:#bc4c00}.st-appendix{background:#eaeef2;color:#59636e}
+.st-reading{background:#dafbe1;color:#1a7f37}.st-disputed{background:#ffeff7;color:#bf3989}
+.st-none{background:transparent;color:#818c98}
 #detail{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);
-  border-top:2px solid var(--accent);box-shadow:0 -6px 24px rgba(29,26,22,.18);
+  border-top:2px solid var(--accent);box-shadow:0 -6px 24px rgba(31,35,40,.18);
   padding:.9rem 1.2rem 1.1rem;max-height:55vh;overflow:auto;
   transform:translateY(105%);transition:transform .22s ease;visibility:hidden}
 #detail.open{transform:translateY(0);visibility:visible}
@@ -183,13 +183,13 @@ body.sheet-open{padding-bottom:40vh}
 .glossary{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem;margin:.8rem 0 1.4rem}
 .glossary .term{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.85rem .95rem}
 .glossary dt{font-weight:800;font-size:1rem;margin-bottom:.3rem}
-.glossary dd{margin:0;color:#3c362e;font-size:.92rem}
+.glossary dd{margin:0;color:#1f2328;font-size:.92rem}
 .faq{margin:.6rem 0 1.6rem}
 .faq details{background:var(--surface);border:1px solid var(--line);border-radius:10px;
   padding:.7rem .95rem;margin-bottom:.55rem}
 .faq summary{font-weight:700;cursor:pointer}
-.faq details p{margin:.5rem 0;color:#3c362e;font-size:.94rem}
-.faq details ul{margin:.4rem 0;padding-left:1.3rem;color:#3c362e;font-size:.94rem}
+.faq details p{margin:.5rem 0;color:#1f2328;font-size:.94rem}
+.faq details ul{margin:.4rem 0;padding-left:1.3rem;color:#1f2328;font-size:.94rem}
 footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted);font-size:.88rem}
 @media (max-width:640px){h1{font-size:1.45rem}.card .count{font-size:1.2rem}
   .cards{grid-template-columns:repeat(3,1fr);gap:.45rem}
@@ -283,13 +283,13 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
 <script>
 const DATA = __PAYLOAD__;
 const STATUS = {
-  canonical:{ja:"正典",color:"#2e6b34"},
-  deuterocanonical:{ja:"第2正典",color:"#7a9a3d"},
-  apocrypha:{ja:"外典",color:"#b07d2b"},
-  appendix:{ja:"付録",color:"#8a7a5c"},
-  reading:{ja:"朗読用",color:"#4a7a8c"},
-  disputed:{ja:"係争・版により異なる",color:"#a34a3a"},
-  none:{ja:"含まれない",color:"#d8d2c4"}
+  canonical:{ja:"正典",color:"#0969da"},
+  deuterocanonical:{ja:"第2正典",color:"#8250df"},
+  apocrypha:{ja:"外典",color:"#bc4c00"},
+  appendix:{ja:"付録",color:"#59636e"},
+  reading:{ja:"朗読用",color:"#1a7f37"},
+  disputed:{ja:"係争・版により異なる",color:"#bf3989"},
+  none:{ja:"含まれない",color:"#d1d9e0"}
 };
 const SHORT_TRAD = {"tanakh":"タナハ","samaritan":"サマリア人","protestant":"プロテスタント",
   "catholic":"カトリック","eastern-orthodox":"東方正教会",
