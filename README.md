@@ -52,6 +52,8 @@ python3 tools/build.py      # dist/matrix.csv、dist/entries.csv、dist/canon.js
 python3 tools/build_site.py # docs/index.html を生成（単一ファイル、依存なし）
 ```
 
+検証と再生成は `./tools/update.sh` で一括実行できます（validate → build → build_site の順）。
+
 ## サイト
 
 `docs/index.html` は単一ファイルの静的サイトです（GitHub Pagesの /docs 公開に対応）。伝統ごとの書数カード、書物×伝統のマトリクス（ステータスで色分け）、書名検索、セルをクリックすると区分・並び順・数え方・出典を表示します。GitHub Pages等にそのまま置けます。
@@ -74,10 +76,32 @@ python3 tools/build_site.py # docs/index.html を生成（単一ファイル、�
 
 - データ（`data/`, `dist/`）: CC0 1.0（`LICENSE-DATA`）
 - コード（`tools/`）: MIT（`LICENSE-CODE`）
-- 文書（README, DESIGN）: CC BY 4.0
+- 文書（README, DESIGN）: CC BY 4.0（`LICENSE-DOCS`）
 - サイト本体（`docs/index.html`）: データを埋め込んだ生成物のため、埋め込みデータ部分は CC0、表示・操作のコード部分は MIT として扱います
 - 画像（`docs/og.png`, `docs/favicon.svg`）: CC0 1.0
 
 ## 設計
 
 設計の背景とデータモデルの詳細は `DESIGN.md` を参照してください。
+
+## English Summary
+
+**bible-canon-atlas (Bible Canon Atlas)** is a dataset and single-page
+visualization comparing the scope, order, and status of biblical books
+across nine traditions, covering 100 works. It does not decide a single
+"correct canon"; it records each tradition's claims side by side, with
+sources and explicit notes where counting or status is disputed.
+
+Traditions and declared book counts: Samaritan (5), Tanakh (24),
+Protestant (66), Anglican (66), Catholic (73), Eastern Orthodox (76),
+Syriac Peshitta (61), Ethiopian Orthodox narrow count (81), and
+Ethiopian Orthodox broad count (81).
+
+Source data live in `data/` (YAML: works, traditions, canon entries);
+generated files in `dist/` include `matrix.csv`, `entries.csv`
+(long format), and `canon.json`. Run `./tools/update.sh` to validate
+and regenerate everything.
+
+Licenses: data CC0 1.0, code MIT, documentation CC BY 4.0.
+
+Site: https://shingokmg.github.io/bible-canon-atlas/

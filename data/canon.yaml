@@ -3054,7 +3054,7 @@ entries:
   counts_toward_total: false
   unit_count: 1
   unit: bar
-  note: 三十九箇条の外典リストではエレミヤの手紙はバルク書に含まれる形のため、独立したエントリは置いていない。
+  note: 三十九箇条の外典リストの慣例では、エレミヤの手紙はバルク書第6章として含まれる形のため、独立したエントリは置いていない。
 - tradition_id: anglican
   order: 48
   work_id: AZR

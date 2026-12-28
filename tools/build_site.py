@@ -37,7 +37,7 @@ SHORT_TRAD = {"tanakh":"タナハ","samaritan":"サマリア人","protestant":"�
   "syriac-peshitta":"シリア語<br>ペシッタ","anglican":"聖公会"}
 # 区分は書物マスタの並びに基づく：0-38 旧約共通39書 / 39-65 新約27書 /
 # 66-91 第2正典・外典・追加書26書 / 92-99 エチオピア教会規程書8書
-GROUPS = [("ot", "旧約（共通39書）", 0, 39), ("nt", "新約（27書）", 39, 66),
+GROUPS = [("ot", "旧約／タナハ（39書）", 0, 39), ("nt", "新約（27書）", 39, 66),
           ("extra", "第2正典・外典・追加書（26書）", 66, 92),
           ("ethiopian", "エチオピア教会規程書（8書）", 92, 100)]
 WORK_GROUP = {}
@@ -276,6 +276,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
   「正しい正典」を決めるものではなく、伝統ごとの主張を並べたものです。</p>
   <p>データ直リンク：
   <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/matrix.csv">matrix.csv</a>／
+  <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/entries.csv">entries.csv</a>／
   <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/canon.json">canon.json</a>／
   <a href="https://github.com/shingokmg/bible-canon-atlas/tree/main/data">data/（YAML）</a></p>
 </footer>
@@ -303,7 +304,7 @@ for(const e of DATA.entries) byKey[e.tradition_id+"|"+e.work_id]=e;
 
 const table = document.getElementById("matrix");
 const WORK_GROUP = __WORK_GROUP__;
-const GROUP_NAMES = {ot:"旧約（共通39書）", nt:"新約（27書）",
+const GROUP_NAMES = {ot:"旧約／タナハ（39書）", nt:"新約（27書）",
   extra:"第2正典・外典・追加書（26書）", ethiopian:"エチオピア教会規程書（8書）"};
 const XT = ["protestant","anglican","catholic","eastern-orthodox",
             "syriac-peshitta","ethiopian-narrow","ethiopian-broad"];

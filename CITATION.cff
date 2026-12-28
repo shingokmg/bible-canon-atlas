@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "bible-canon-atlas (聖書正典アトラス)"
+abstract: >-
+  A dataset and visualization comparing the scope, order, and status of
+  biblical books across nine traditions (Samaritan, Tanakh, Protestant,
+  Anglican, Catholic, Eastern Orthodox, Syriac Peshitta, and Ethiopian
+  Orthodox in narrow and broad counts), covering 100 works. Data are
+  released under CC0, code under MIT, and documentation under CC BY 4.0.
+type: dataset
+authors:
+  - family-names: Kumagai
+    given-names: Shingo
+    alias: shingokmg
+repository-code: "https://github.com/shingokmg/bible-canon-atlas"
+url: "https://shingokmg.github.io/bible-canon-atlas/"
+license: CC0-1.0
+version: 1.0.0
+date-released: 2026-12-28
+keywords:
+  - bible
+  - canon
+  - dataset
+  - digital humanities
+  - theology
+  - open data
