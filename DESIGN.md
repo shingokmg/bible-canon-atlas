@@ -1,99 +1,98 @@
-# 聖書正典アトラス（bible-canon-atlas）設計メモ
+# 聖書正典アトラス 設計方針
 
-作成：2026-12-28（東京バプテスト神学校 冬期公開講座「聖書とは何か―死海文書とキリスト教」講義Iを受けて）
-
-> 現状注記（2026-12-28時点の設計メモに対する差分）：サイトは公開済み（GitHub Pages、`docs/index.html`）、書物マスタは100書、サイト生成は `tools/build_site.py` に分離、`names` は ja / en のみ、`source_ref` は未使用（出典は伝統レベルで保持）。リポジトリは公開済み。以下の本文は当初の設計意図を残すため一部旧記述を含むが、上記の点は現状が優先する。
+本書は、聖書正典アトラス（bible-canon-atlas）の設計方針とデータモデルを説明するものです。データの利用方法は [README](README.md) を参照してください。
 
 ## 目的
 
-伝統ごとに異なる「聖書」の範囲・並び・位置づけを、機械可読なデータと可視化で比較できるようにする。
-本文は扱わない。メタデータのみ。
+伝統ごとに異なる「聖書」の範囲・並び・位置づけを、機械可読なデータと可視化で比較できるようにすることです。聖書本文は扱わず、書物のメタデータのみを扱います。
 
 ## 基本方針
 
-- 事実のデータ化に徹する。判定には出典を付け、説明文は自前で書く。
-- 講義レジメ等の既存表は転載せず、自分のスキーマで再構成する。
-- データは CC0、コードは MIT、文書は CC BY。
-- 「正しい正典」を決めるプロジェクトではない。伝統ごとの主張を並べて保持する（証言者オントロジーと同じ原則）。
+- 事実のデータ化に徹します。判定には出典を付け、説明文は自前で書きます。
+- 既存の書物一覧表は転載せず、独自のスキーマで再構成します。
+- 「正しい正典」を決めるプロジェクトではありません。伝統ごとの主張を並べて保持し、違いそのものをデータとして扱います。
+- ライセンスは、データが CC0、コードが MIT、文書が CC BY 4.0 です。
 
 ## データモデル
 
+データは3つの実体から構成されます。正本は人間がレビューしやすい YAML（`data/`）で、配布用の CSV / JSON（`dist/`）と静的サイト（`docs/index.html`）はそこから生成します。
+
 ### Work（書物）
-- `id`：USFM系の安定ID（GEN, EXO, ..., TOB, 1EN, JUB など。USFMにないものは独自IDを定義）
-- `names`：ja / en（当初 he / el も想定したが現状は ja / en のみ）
-- `category`：torah / history / poetry-wisdom / prophets / gospel / epistle / apocalypse / church-order / other（other は現データでは未使用）
-- `aliases`：別名（例：コヘレトの書＝伝道の書）
+
+- `id`：安定ID（GEN、EXO、TOB、1EN など。USFM系の略号を基礎とし、対応する略号がない書物には独自IDを定義）
+- `names`：日本語名・英語名
+- `category`：分類（torah / history / poetry-wisdom / prophets / gospel / epistle / apocalypse / church-order）
+- `aliases`：別名（例：コヘレトの言葉＝伝道の書）
 
 ### Tradition（伝統）
-- `id`：tanakh / samaritan / protestant / catholic / eastern-orthodox / ethiopian-narrow / ethiopian-broad / syriac-peshitta / anglican など
-- `names`：ja / en
-- `counting_note`：数え方の注記（例：タナハ24書＝プロテスタント39書と内容はほぼ同じで数え方が違う）
-- `sources`：判定の根拠文献リスト
+
+- `id`：tanakh / samaritan / protestant / anglican / catholic / eastern-orthodox / syriac-peshitta / ethiopian-narrow / ethiopian-broad
+- `names`：日本語名・英語名
+- `declared_count`：その伝統が公称する書数
+- `counting_note`：数え方の注記（例：タナハ24書とプロテスタント旧約39書は、内容がほぼ同じで数え方が異なる）
+- `sources`：判定の根拠文献
 
 ### CanonEntry（伝統における書物の位置づけ）
-- `tradition_id` / `work_id`
-- `status`：下記ステータス語彙
-- `label_in_tradition`：その伝統自身の呼び方（例：プロテスタントにおける「外典」＝カトリックの第2正典）
+
+- `tradition_id` / `work_id`：対象の伝統と書物
+- `status`：下記のステータス語彙による区分
+- `label_in_tradition`：その伝統自身の呼び方（例：プロテスタントにおける「外典」は、カトリックの第2正典に相当する）
 - `section`：その伝統での区分（トーラー／預言者／諸書、律法／歴史書／詩・知恵書／預言書、続編 など）
 - `order`：その伝統での並び順
-- `unit`：数え方の単位（例：サムエル記上下を1書と数える、十二小預言書を1書と数える）
-- `note`：自前の注記
-- `source_ref`：個別判定の出典（想定のみ。現データでは未使用で、出典は伝統レベルで保持）
+- `unit` / `unit_count`：数え方の単位（例：サムエル記上・下を合わせて1書と数える、十二小預言書を1書と数える）
+- `counts_toward_total`：公称書数に算入されるかどうか
+- `note`：注記（未確定部分はその旨を明記します）
 
-### ステータス語彙（案）
-- `canonical`：正典
-- `deuterocanonical`：第2正典
-- `apocrypha`：外典（その伝統の用語として）
-- `appendix`：付録として印刷される
-- `reading`：礼拝・教育での朗読用（聖公会の外典など）
-- `disputed`：伝統内でも扱いが分かれる／版により異なる
-- 記載なし＝その伝統に含まれない（マトリクス生成時に `not_included` として表示）
+## ステータス語彙
 
-注意：ステータスは伝統相対。同じ書が伝統Aでは `canonical`、伝統Bでは `apocrypha` になるのが通常であり、それ自体がデータの価値。
+| status | 意味 |
+|---|---|
+| `canonical` | 正典 |
+| `deuterocanonical` | 第2正典 |
+| `apocrypha` | 外典（その伝統の用語として） |
+| `appendix` | 付録として印刷される |
+| `reading` | 礼拝・教育での朗読用 |
+| `disputed` | 伝統内でも扱いが分かれる／版により異なる |
 
-## ファイル構成（案）
+エントリがない書物は、その伝統に含まれないものとして扱います。
 
-```text
-canon-atlas/
-  README.md
-  DESIGN.md
-  LICENSE-DATA (CC0)
-  LICENSE-CODE (MIT)
-  data/
-    works.yaml        # 書物マスタ
-    traditions.yaml   # 伝統マスタ＋出典
-    canon.yaml        # CanonEntry 一覧（正本）
-  schema/
-    canon.schema.json
-  tools/
-    validate.py       # スキーマ検証＋伝統ごとの書数照合＋order重複チェック
-    build.py          # CSVマトリクス／ロング形式CSV／JSON生成
-    build_site.py     # docs/index.html（静的サイト）生成
-  dist/
-    matrix.csv
-    entries.csv
-    canon.json
-  docs/index.html      # GitHub Pages用静的サイト（単一ファイル）
-```
-
-正本はYAML（人間がレビューしやすい）、配布物はCSV/JSONを生成する。
+ステータスは伝統相対です。同じ書物が伝統Aでは `canonical`、伝統Bでは `apocrypha` になるのが通常であり、その違い自体がこのデータセットの価値です。
 
 ## 検証ルール
 
-- 伝統ごとに、unit単位の書数が公称の総数と一致すること（例：プロテスタント66、カトリック73、タナハ24）。
-- 同一伝統内で order が重複しないこと。
-- すべての CanonEntry が実在する work_id / tradition_id を参照すること。
-- 出典のない伝統を作らないこと。
+`tools/validate.py` が以下を検証します。
 
-## MVP範囲（案）
+- 伝統ごとに、数え方の単位に基づく書数が公称の総数と一致すること（例：プロテスタント66、カトリック73、タナハ24）
+- 同一伝統内で `order` が重複しないこと
+- すべての CanonEntry が実在する `work_id` / `tradition_id` を参照すること
+- 出典のない伝統を作らないこと
+- スキーマ（`schema/canon.schema.json`）に適合すること
 
-- 伝統9件：タナハ、サマリア人、プロテスタント、カトリック、東方正教会、エチオピア正教会（狭義／広義）、シリア語ペシッタ、聖公会
-- 書物：66書＋第2正典・外典約15書＋エノク書・ヨベル書などエチオピア正典の追加分、計100書（実装時）
-- 成果物：データ一式＋CSVマトリクス＋READMEの比較表＋静的サイト（GitHub Pagesで公開済み）。
+## ファイル構成
 
-## 決定事項（2026-12-28）
-
-1. リポジトリ名：`bible-canon-atlas`（非公開で開始し、同日に公開）
-2. MVPの伝統範囲：9件
-3. ステータス語彙：`deuterocanonical` と `apocrypha` を分け、`label_in_tradition` に伝統自身の呼び方を記録する
-4. サイトは当初第2段階としたが、同日に単一ファイル静的サイトとして実装・公開
+```text
+bible-canon-atlas/
+  README.md            # 利用方法・比較表
+  DESIGN.md            # 本書（設計方針）
+  CITATION.cff         # 引用情報
+  LICENSE-DATA         # CC0
+  LICENSE-CODE         # MIT
+  LICENSE-DOCS         # CC BY 4.0
+  data/
+    works.yaml         # 書物マスタ（100書）
+    traditions.yaml    # 伝統マスタ＋出典（9伝統）
+    canon.yaml         # CanonEntry 一覧（正本）
+  schema/
+    canon.schema.json
+  tools/
+    validate.py        # 検証
+    build.py           # CSV / JSON 生成
+    build_site.py      # 静的サイト生成
+    update.sh          # 検証から生成までを一括実行
+  dist/
+    matrix.csv         # 書物×伝統マトリクス
+    entries.csv        # ロング形式
+    canon.json
+  docs/
+    index.html         # 静的サイト（https://canon.shingokmg.com/）
+```
