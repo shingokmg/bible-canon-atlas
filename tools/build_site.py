@@ -99,6 +99,9 @@ html = """<!DOCTYPE html>
 <meta property="og:url" content="https://canon.shingokmg.com/">
 <meta property="og:image" content="https://canon.shingokmg.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&text=%E8%81%96%E6%9B%B8%E6%AD%A3%E5%85%B8%E3%82%A2%E3%83%88%E3%83%A9%E3%82%B9&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f8fa; --surface:#ffffff; --ink:#1f2328; --muted:#59636e; --line:#d1d9e0;
@@ -109,7 +112,8 @@ html = """<!DOCTYPE html>
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.6}
 header{padding:2.2rem 1.2rem 1rem;max-width:1200px;margin:0 auto}
-h1{font-size:1.9rem;margin:0 0 .3rem;letter-spacing:.02em}
+h1{font-size:1.9rem;margin:0 0 .3rem;letter-spacing:.02em;
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}
 .sub{color:var(--muted);margin:0;max-width:46rem}
 main{max-width:1200px;margin:0 auto;padding:0 1.2rem 3rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem;margin:1.2rem 0}
