@@ -129,6 +129,10 @@ details.usage{margin:1.2rem 0 0;background:var(--surface);border:1px solid var(-
   border-radius:10px;padding:.7rem .95rem}
 details.usage summary{font-weight:700;cursor:pointer;font-size:1.05rem}
 details.usage ol{margin:.5rem 0 .2rem;padding-left:1.4rem;color:#1f2328}
+.dl-chips{display:inline-flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}
+.dl-chips a{border:1px solid var(--line);border-radius:999px;padding:.1rem .8rem;
+  font-size:.88rem;color:var(--accent);text-decoration:none;background:var(--surface)}
+.dl-chips a:hover{background:#ddf4ff}
 .controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 .6rem}
 .searchwrap{position:relative;display:inline-flex}
 .controls input[type=search]{padding:.5rem 2rem .5rem .7rem;border:1px solid var(--line);border-radius:8px;
@@ -214,7 +218,13 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
       <li><strong>マトリクスのセルをクリック</strong>すると、その書物がその伝統でどう位置づけられているか（区分・並び順・数え方・出典）が画面下部に表示されます。</li>
       <li><strong>書名で検索</strong>したり、区分チップや凡例で絞り込むと、エノク書やマカバイ記のような書物をすぐに見つけられます。伝統のカードを押すと列がハイライトされ、内訳が見られます。</li>
       <li>表示中の状態は<strong>URLにそのまま反映</strong>されます。「リンクをコピー」ボタンで共有すれば、相手も同じ書物・同じ絞り込みを開けます。</li>
-      <li>データそのものはフッターのリンクから <strong>CSV / JSON / YAML</strong> で自由に使えます（CC0）。</li>
+      <li>データそのものは <strong>CSV / JSON / YAML</strong> で自由に使えます（CC0）。<br>
+      <span class="dl-chips">
+      <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/matrix.csv">matrix.csv</a>
+      <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/entries.csv">entries.csv</a>
+      <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/canon.json">canon.json</a>
+      <a href="https://github.com/shingokmg/bible-canon-atlas/tree/main/data">data/（YAML）</a>
+      </span></li>
     </ol>
   </details>
   <h2 style="font-size:1.15rem;margin:1.4rem 0 0">伝統ごとの書数</h2>
