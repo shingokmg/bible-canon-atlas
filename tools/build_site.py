@@ -199,6 +199,13 @@ body.sheet-open{padding-bottom:40vh}
 .faq details p{margin:.5rem 0;color:#1f2328;font-size:.94rem}
 .faq details ul{margin:.4rem 0;padding-left:1.3rem;color:#1f2328;font-size:.94rem}
 footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted);font-size:.88rem}
+.footer-cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.2rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.footer-title{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:700;font-size:1.15rem;color:var(--ink);margin:0 0 .4rem}
+footer h3{font-size:.88rem;color:var(--ink);margin:0 0 .4rem}
+footer ul{list-style:none;margin:0;padding:0;line-height:1.9}
+.footer-meta{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:.8rem;font-size:.8rem}
+@media (max-width:640px){.footer-cols{grid-template-columns:1fr}}
 @media (max-width:640px){h1{font-size:2rem}.card .count{font-size:1.2rem}
   .cards{grid-template-columns:repeat(3,1fr);gap:.45rem}
   .card{padding:.55rem .6rem}.card .name{font-size:.82rem}.card-sub{display:none}
@@ -284,14 +291,31 @@ footer{max-width:1200px;margin:0 auto;padding:0 1.2rem 2.5rem;color:var(--muted)
   </div>
 </main>
 <footer>
-  <p>聖書本文は扱わず、書物の範囲・並び・位置づけのメタデータのみを扱います。データ：CC0／コード：MIT。判定の出典と未確定部分は
-  <a href="https://github.com/shingokmg/bible-canon-atlas">GitHubリポジトリ</a>のREADMEとデータ内注記に明記しています。
-  「正しい正典」を決めるものではなく、伝統ごとの主張を並べたものです。</p>
-  <p>データ直リンク：
-  <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/matrix.csv">matrix.csv</a>／
-  <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/entries.csv">entries.csv</a>／
-  <a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/canon.json">canon.json</a>／
-  <a href="https://github.com/shingokmg/bible-canon-atlas/tree/main/data">data/（YAML）</a></p>
+  <div class="footer-cols">
+    <div>
+      <p class="footer-title">聖書正典アトラス</p>
+      <p>「正しい正典」を決めず、9つの伝統における聖書の範囲・並び・位置づけの違いをそのまま並べた比較データセットです。聖書本文は扱わず、書物のメタデータのみを扱います。判定の出典と未確定部分はREADMEとデータ内注記に明記しています。</p>
+    </div>
+    <div>
+      <h3>データ（CC0）</h3>
+      <ul>
+        <li><a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/matrix.csv">matrix.csv</a></li>
+        <li><a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/entries.csv">entries.csv</a></li>
+        <li><a href="https://raw.githubusercontent.com/shingokmg/bible-canon-atlas/main/dist/canon.json">canon.json</a></li>
+        <li><a href="https://github.com/shingokmg/bible-canon-atlas/tree/main/data">data/（YAML）</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>プロジェクト</h3>
+      <ul>
+        <li><a href="https://github.com/shingokmg/bible-canon-atlas">GitHubリポジトリ</a></li>
+        <li><a href="https://github.com/shingokmg/bible-canon-atlas#readme">出典と注記（README）</a></li>
+        <li><a href="https://github.com/shingokmg/bible-canon-atlas/issues">誤りの指摘（Issues）</a></li>
+        <li><a href="https://github.com/shingokmg/bible-canon-atlas/blob/main/CITATION.cff">引用方法（CITATION）</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer-meta">データ：CC0／コード：MIT／文書：CC BY 4.0　·　作成：Shingo Kumagai（<a href="https://x.com/shingokmg">@shingokmg</a>）　·　最終更新：__BUILD_DATE__</p>
 </footer>
 <script>
 const DATA = __PAYLOAD__;
@@ -594,7 +618,9 @@ document.addEventListener("keydown",ev=>{
 out = ROOT / "docs" / "index.html"
 out.parent.mkdir(exist_ok=True)
 import json as _json
-out.write_text(html.replace("__PAYLOAD__", payload)
+from datetime import datetime, timezone, timedelta
+_build_date = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+out.write_text(html.replace("__BUILD_DATE__", _build_date).replace("__PAYLOAD__", payload)
   .replace("__WORK_GROUP__", _json.dumps(WORK_GROUP))
   .replace("__CARDS__", cards_html).replace("__LEGEND__", legend_html)
   .replace("__TABLE__", table_html).replace("__SHOWN__", shown_html), encoding="utf-8")
