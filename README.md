@@ -1,6 +1,6 @@
 # bible-canon-atlas（聖書正典アトラス）
 
-**サイト**：[https://shingokmg.github.io/bible-canon-atlas/](https://shingokmg.github.io/bible-canon-atlas/)（マトリクス表示・検索。`#1EN/ethiopian-narrow` のように書物×伝統へ直接リンクできます）
+**サイト**：[https://canon.shingokmg.com/](https://canon.shingokmg.com/)（マトリクス表示・検索。`#1EN/ethiopian-narrow` のように書物×伝統へ直接リンクできます）
 
 伝統ごとに異なる「聖書」の範囲・並び・位置づけを、機械可読なデータとして比較できるようにするプロジェクトです。
 聖書本文は扱いません。扱うのは、どの伝統が、どの書物を、どのように位置づけ、どの順序で数えるかというメタデータのみです。
@@ -104,4 +104,4 @@ and regenerate everything.
 
 Licenses: data CC0 1.0, code MIT, documentation CC BY 4.0.
 
-Site: https://shingokmg.github.io/bible-canon-atlas/
+Site: https://canon.shingokmg.com/

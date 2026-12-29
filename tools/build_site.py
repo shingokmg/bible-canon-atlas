@@ -71,14 +71,14 @@ html = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>聖書正典アトラス｜伝統で異なる聖書の範囲・外典・第2正典を比較するデータセット</title>
 <meta name="description" content="聖書の正典は伝統ごとに異なる。タナハ24書、プロテスタント66書、カトリック73書、エチオピア正教会81書まで、9伝統×100書の範囲・並び・外典／第2正典の位置づけを比較できるCC0データセットと可視化。">
-<link rel="canonical" href="https://shingokmg.github.io/bible-canon-atlas/">
+<link rel="canonical" href="https://canon.shingokmg.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dataset",
  "name":"聖書正典アトラス（Bible Canon Atlas）",
  "description":"伝統ごとに異なる聖書の範囲・並び・位置づけを比較するデータセット。9伝統×100書。",
- "url":"https://shingokmg.github.io/bible-canon-atlas/",
+ "url":"https://canon.shingokmg.com/",
  "license":"https://creativecommons.org/publicdomain/zero/1.0/",
  "creator":{"@type":"Person","name":"Shingo Kumagai"},
  "keywords":["聖書","正典","外典","第2正典","タナハ","エチオピア正教会","canon","Bible","dataset"],
@@ -96,8 +96,8 @@ html = """<!DOCTYPE html>
 <meta property="og:title" content="聖書正典アトラス | Bible Canon Atlas">
 <meta property="og:description" content="伝統ごとに異なる「聖書」の範囲・並び・位置づけを比較するデータと可視化。9伝統×100書、データはCC0。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://shingokmg.github.io/bible-canon-atlas/">
-<meta property="og:image" content="https://shingokmg.github.io/bible-canon-atlas/og.png">
+<meta property="og:url" content="https://canon.shingokmg.com/">
+<meta property="og:image" content="https://canon.shingokmg.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
